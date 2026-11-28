@@ -62,6 +62,8 @@ type CuratedDraft = {
   title?: LocaleText;
   summary?: LocaleText;
   quote?: LocaleText;
+  sourceLabel?: LocaleText;
+  sourceUrl?: string;
   sentiment?: SentimentTag | '';
   personId?: string;
   actorId?: string;
@@ -227,7 +229,16 @@ export default function RedazioneContent() {
   const [confirmDelete, setConfirmDelete] = useState(false);
   const [bulkBusy, setBulkBusy] = useState(false);
   const [deskSearch, setDeskSearch] = useState('');
+  const manualDialogRef = useRef<HTMLDialogElement>(null);
   const timelineRequest = useRef(0);
+
+  useEffect(() => {
+    const dialog = manualDialogRef.current;
+    if (!dialog) return;
+
+    if (manualDraft && !dialog.open) dialog.showModal();
+    else if (!manualDraft && dialog.open) dialog.close();
+  }, [manualDraft]);
 
   const today = localIsoDate();
   const yesterday = yesterdayIso();
@@ -461,6 +472,11 @@ export default function RedazioneContent() {
       setMessage(t.redazione.durationDateError);
       return;
     }
+    const sourceUrl = draft.sourceUrl ?? event.sourceUrl;
+    if (!/^https?:\/\/\S+$/i.test(sourceUrl.trim())) {
+      setMessage(t.redazione.sourceRequired);
+      return;
+    }
 
     setMessage(null);
     setSavingId(id);
@@ -477,6 +493,8 @@ export default function RedazioneContent() {
         title: draft.title ?? event.title,
         summary: draft.summary ?? event.summary,
         quote: draft.quote ?? event.quote ?? null,
+        sourceLabel: draft.sourceLabel ?? event.sourceLabel,
+        sourceUrl: sourceUrl.trim(),
         sentiment: (draft.sentiment ?? event.sentiment ?? '') || null,
         personId: draft.personId ?? event.personId ?? '',
         actorId: draft.actorId ?? event.actorId ?? '',
@@ -844,22 +862,43 @@ export default function RedazioneContent() {
         </div>
       </div>
 
-      {manualDraft && (
-        <ManualForm
-          draft={manualDraft}
-          spec={spec}
-          locale={locale}
-          saving={manualSaving}
-          confirmDelete={confirmManualDelete}
-          onChange={(next) => setManualDraft((current) => ({ ...current!, ...next }))}
-          onSave={() => void saveManual()}
-          onCancel={() => {
+      <dialog
+        ref={manualDialogRef}
+        aria-labelledby="manual-form-title"
+        onCancel={(event) => {
+          event.preventDefault();
+          setManualDraft(null);
+          setConfirmManualDelete(false);
+        }}
+        onClick={(event) => {
+          if (event.target === event.currentTarget) {
             setManualDraft(null);
             setConfirmManualDelete(false);
-          }}
-          onDelete={(id) => void deleteManual(id)}
-        />
-      )}
+          }
+        }}
+        className="fixed inset-0 m-0 h-dvh max-h-none w-screen max-w-none overflow-y-auto bg-transparent p-0 text-foreground backdrop:bg-black/60"
+      >
+        {manualDraft && (
+          <div className="flex min-h-full items-start justify-center p-3 pt-[calc(var(--nav-clearance)+0.75rem)] sm:p-8">
+            <div className="w-full max-w-5xl" onClick={(event) => event.stopPropagation()}>
+              <ManualForm
+                draft={manualDraft}
+                spec={spec}
+                locale={locale}
+                saving={manualSaving}
+                confirmDelete={confirmManualDelete}
+                onChange={(next) => setManualDraft((current) => ({ ...current!, ...next }))}
+                onSave={() => void saveManual()}
+                onCancel={() => {
+                  setManualDraft(null);
+                  setConfirmManualDelete(false);
+                }}
+                onDelete={(id) => void deleteManual(id)}
+              />
+            </div>
+          </div>
+        )}
+      </dialog>
 
       <div className="grid items-start lg:grid-cols-[248px_minmax(0,1fr)]">
         <aside className="border-b border-border/50 px-4 py-5 sm:px-6 lg:sticky lg:top-[var(--nav-clearance)] lg:min-h-[calc(100vh-var(--nav-clearance))] lg:border-b-0 lg:border-r lg:px-4 lg:py-6">
@@ -1468,12 +1507,18 @@ function CuratedCard({
   const canHide = event.id !== PRESENT_PIN_ID;
 
   const setLocale = (
-    field: 'title' | 'summary' | 'quote',
+    field: 'title' | 'summary' | 'quote' | 'sourceLabel',
     lang: 'it' | 'en',
     value: string,
   ) => {
     const current =
-      field === 'title' ? title : field === 'summary' ? summary : quote;
+      field === 'title'
+        ? title
+        : field === 'summary'
+          ? summary
+          : field === 'quote'
+            ? quote
+            : (draft.sourceLabel ?? event.sourceLabel);
     onDraft({ [field]: { ...current, [lang]: value } });
   };
 
@@ -1498,7 +1543,7 @@ function CuratedCard({
         </div>
         <div className="flex shrink-0 flex-col items-end gap-2">
           <a
-            href={event.sourceUrl}
+            href={draft.sourceUrl ?? event.sourceUrl}
             target="_blank"
             rel="noopener noreferrer"
             className="inline-flex items-center gap-1 text-xs text-mark hover:underline"
@@ -1576,6 +1621,36 @@ function CuratedCard({
                 value={quote.en}
                 onChange={(e) => setLocale('quote', 'en', e.target.value)}
                 className={fieldClass}
+              />
+            </div>
+          </div>
+
+          <div className="space-y-2">
+            <Label htmlFor={`c-source-url-${event.id}`}>{t.redazione.sourceUrl}</Label>
+            <Input
+              id={`c-source-url-${event.id}`}
+              type="url"
+              value={draft.sourceUrl ?? event.sourceUrl}
+              onChange={(e) => onDraft({ sourceUrl: e.target.value })}
+              required
+            />
+          </div>
+
+          <div className="grid gap-4 sm:grid-cols-2">
+            <div className="space-y-2">
+              <Label htmlFor={`c-source-label-it-${event.id}`}>{t.redazione.sourceLabelIt}</Label>
+              <Input
+                id={`c-source-label-it-${event.id}`}
+                value={(draft.sourceLabel ?? event.sourceLabel).it}
+                onChange={(e) => setLocale('sourceLabel', 'it', e.target.value)}
+              />
+            </div>
+            <div className="space-y-2">
+              <Label htmlFor={`c-source-label-en-${event.id}`}>{t.redazione.sourceLabelEn}</Label>
+              <Input
+                id={`c-source-label-en-${event.id}`}
+                value={(draft.sourceLabel ?? event.sourceLabel).en}
+                onChange={(e) => setLocale('sourceLabel', 'en', e.target.value)}
               />
             </div>
           </div>
@@ -1807,7 +1882,7 @@ function ManualForm({
 
   return (
     <section className="mt-8 border border-foreground/30 bg-card/40 p-4 sm:p-6">
-      <h2 className="font-serif text-xl font-semibold tracking-tight">
+      <h2 id="manual-form-title" className="font-serif text-xl font-semibold tracking-tight">
         {draft.id ? t.redazione.editPin : t.redazione.newPin}
       </h2>
 

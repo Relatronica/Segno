@@ -310,6 +310,9 @@ async function patchCurated(body: PatchBody, slug: string, spec: RedactionSpec) 
   if (body.hidden === true && id === PRESENT_PIN_ID) {
     return NextResponse.json({ error: 'present_locked' }, { status: 400 });
   }
+  if (body.sourceUrl !== undefined && !isValidSource(body.sourceUrl)) {
+    return NextResponse.json({ error: 'invalid_source' }, { status: 400 });
+  }
 
   if (body.sentiment && !spec.sentimentTags.includes(body.sentiment)) {
     return NextResponse.json({ error: 'invalid_sentiment' }, { status: 400 });
