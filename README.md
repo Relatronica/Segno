@@ -6,7 +6,7 @@
 
 A public system for sourced systemic timelines of complex subjects.
 
-Segno places verifiable events on domain-specific timelines. It covers AI evolution, cybersecurity and data centres today, with the same engine, shared source discipline and dedicated lenses for each domain.
+Segno places verifiable events on domain-specific timelines. It covers AI evolution, cybersecurity, data centres, and work and automation, with the same engine, shared source discipline and dedicated lenses for each domain.
 
 Site: [segno.app](https://segno.app) · A [Relatronica](https://relatronica.com) project
 
@@ -17,7 +17,7 @@ Site: [segno.app](https://segno.app) · A [Relatronica](https://relatronica.com)
 | `/` | Home: the thesis, plus numbers read from the timeline dataset |
 | `/lab` | Registry of available timelines |
 | `/timeline` | AI evolution: one axis, six lenses (models, research, capabilities, business, culture, policy) |
-| `/t/<slug>` | A domain-specific timeline such as cybersecurity or data centres |
+| `/t/<slug>` | A domain-specific timeline such as cybersecurity, data centres, or work and automation |
 | `/segnala` | Errors, missing sources, contributions |
 | `/chi-siamo` | Project identity, method, independence and licensing |
 | `/redazione` | Candidate queue (protected, not indexed) |
@@ -31,7 +31,10 @@ The flagship AI data lives in `lib/data/trasparenza.ts`, while additional timeli
 - one unified theme, "AI evolution" (`unifiedTheme` in [lib/data/trasparenza.ts](lib/data/trasparenza.ts))
 - six lenses in reading order — models, research, capabilities, business, culture, policy
 - actors, people and events, each with a mandatory `sourceUrl`
+- events can be points or intervals: an interval's `date` is its start and an optional end date marks its close; an interval without an end date is ongoing
 - `getHomeSnapshot()` counts events, actors, the year range and unique sources — used by the homepage and the Open Graph image
+
+The shared timeline chart draws intervals as lane bars and points as markers. The work and automation timeline uses intervals for sourced technology and sector phases, and points for company announcements and public statements. Its global view keeps jurisdiction-specific laws and agreements identified as such; an empty initial data set is intentional until sourced records are curated.
 
 Numbers on the homepage are not copy: add an event and they update by themselves.
 

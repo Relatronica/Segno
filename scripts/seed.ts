@@ -1,13 +1,25 @@
 import { theses, thesisReadings, unifiedTheme } from '@/lib/data/trasparenza';
 import { cyberEvents } from '@/lib/data/cyber-history';
 import { dcEvents } from '@/lib/data/dc-history';
+import {
+  workAutomationEvents,
+  workAutomationTechnologyDrafts,
+} from '@/lib/data/work-automation-history';
 import { aiSpec } from '@/specs/ai';
 import { cybersecuritySpec } from '@/specs/cybersecurity';
 import { datacenterSpec } from '@/specs/datacenter';
+import { workAutomationSpec } from '@/specs/work-automation';
 import { seedEvents, type SeedEvent } from '@/lib/db/events';
 import { seedSpec } from '@/lib/db/spec';
 import { seedThesisReadings } from '@/lib/db/theses';
-import { CYBERSECURITY_SLUG, DATACENTER_SLUG, ensureTenant, ensureTimeline, TIMELINE_SLUG } from '@/lib/db/timeline';
+import {
+  CYBERSECURITY_SLUG,
+  DATACENTER_SLUG,
+  ensureTenant,
+  ensureTimeline,
+  TIMELINE_SLUG,
+  WORK_AUTOMATION_SLUG,
+} from '@/lib/db/timeline';
 
 /**
  * Fase B — porta il contenuto dell'IA sul primo tenant Postgres (§5).
@@ -68,6 +80,25 @@ async function main() {
   const dcPins: SeedEvent[] = dcEvents.map((event) => ({ event }));
   const dcPinsWritten = await seedEvents(dcPins, DATACENTER_SLUG);
   console.log(`datacenter events · ${dcPinsWritten} righe`);
+
+  // The fourth timeline uses sourced intervals and point events for
+  // announcements and statements.
+  const workId = await ensureTimeline(WORK_AUTOMATION_SLUG, workAutomationSpec.track.name);
+  console.log(`tenant pronto · timeline "${WORK_AUTOMATION_SLUG}" = ${workId}`);
+
+  const workSpecResult = await seedSpec(workId, workAutomationSpec);
+  console.log(`work automation spec · ${workSpecResult.axes} assi · ${workSpecResult.bands} bande`);
+
+  const workPins: SeedEvent[] = workAutomationEvents.map((event) => ({ event }));
+  const workPinsWritten = await seedEvents(workPins, WORK_AUTOMATION_SLUG);
+  console.log(`work automation events · ${workPinsWritten} righe`);
+
+  const technologyDrafts: SeedEvent[] = workAutomationTechnologyDrafts.map((event) => ({
+    event,
+    hidden: true,
+  }));
+  const technologyDraftsWritten = await seedEvents(technologyDrafts, WORK_AUTOMATION_SLUG);
+  console.log(`work automation technology drafts · ${technologyDraftsWritten} righe (nascoste)`);
 }
 
 main().catch((error) => {

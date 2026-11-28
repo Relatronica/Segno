@@ -94,6 +94,8 @@ type PatchBody = {
   timeline?: string;
   hidden?: boolean;
   date?: string;
+  duration?: boolean;
+  endDate?: string | null;
   type?: string;
   lens?: string;
   title?: unknown;
@@ -109,6 +111,29 @@ type PatchBody = {
 };
 
 type CreateBody = Omit<PatchBody, 'id' | 'hidden'>;
+
+function validIsoDate(value: unknown): value is string {
+  if (typeof value !== 'string' || !/^\d{4}-\d{2}-\d{2}$/.test(value)) return false;
+  const parsed = new Date(`${value}T00:00:00.000Z`);
+  return !Number.isNaN(parsed.getTime()) && parsed.toISOString().slice(0, 10) === value;
+}
+
+function durationFromBody(
+  body: Pick<PatchBody, 'duration' | 'endDate'>,
+  startDate: string,
+): { ok: true; duration?: { endDate?: string } } | { ok: false; error: string } {
+  if (body.duration === undefined && body.endDate === undefined) return { ok: true };
+  if (body.duration === false) {
+    if (body.endDate != null) return { ok: false, error: 'invalid_duration' };
+    return { ok: true, duration: undefined };
+  }
+  if (body.duration !== true) return { ok: false, error: 'invalid_duration' };
+  if (!validIsoDate(startDate)) return { ok: false, error: 'invalid_duration' };
+  if (body.endDate == null || body.endDate === '') return { ok: true, duration: {} };
+  if (!validIsoDate(body.endDate)) return { ok: false, error: 'invalid_duration' };
+  if (body.endDate < startDate) return { ok: false, error: 'duration_end_before_start' };
+  return { ok: true, duration: { endDate: body.endDate } };
+}
 
 /** POST: write a new pin by hand. Born editorial, no moderation step. */
 export async function POST(request: Request) {
@@ -158,9 +183,15 @@ export async function POST(request: Request) {
     return NextResponse.json({ error: 'duplicate_source' }, { status: 409 });
   }
 
+  const date = body.date ? clampIsoToToday(body.date) : localIsoDate();
+  const duration = durationFromBody(body, date);
+  if (!duration.ok) {
+    return NextResponse.json({ error: duration.error }, { status: 400 });
+  }
+
   const event: TimelineEvent = {
     id,
-    date: body.date ? clampIsoToToday(body.date) : localIsoDate(),
+    date,
     type,
     lens,
     origin: 'editorial',
@@ -170,6 +201,7 @@ export async function POST(request: Request) {
     sourceUrl,
   };
 
+  if (duration.duration) event.duration = duration.duration;
   const detail = readLocale(body.detail);
   if (detail) event.detail = detail;
   if (quote) event.quote = quote;
@@ -221,6 +253,15 @@ async function patchManual(body: PatchBody, slug: string, sentimentTags: string[
 
   const current = await getStoredEvent(id, slug);
   if (!current) return NextResponse.json({ error: 'not_found' }, { status: 404 });
+  const date = body.date ? clampIsoToToday(body.date) : current.event.date;
+  const duration = durationFromBody(body, date);
+  if (!duration.ok) {
+    return NextResponse.json({ error: duration.error }, { status: 400 });
+  }
+  const nextDuration = duration.duration === undefined ? current.event.duration : duration.duration;
+  if (nextDuration?.endDate && nextDuration.endDate < date) {
+    return NextResponse.json({ error: 'duration_end_before_start' }, { status: 400 });
+  }
 
   const quote = body.quote === undefined ? current.event.quote : readLocale(body.quote);
   if (body.sentiment !== undefined) {
@@ -231,7 +272,10 @@ async function patchManual(body: PatchBody, slug: string, sentimentTags: string[
   }
 
   const patch: EventPatch = {};
-  if (body.date) patch.date = clampIsoToToday(body.date);
+  if (body.date) patch.date = date;
+  if (duration.duration !== undefined || body.duration === false) {
+    patch.duration = duration.duration ?? null;
+  }
   if (body.type) patch.type = body.type as EventType;
   if (body.lens) patch.lens = body.lens;
   const title = readLocale(body.title);
@@ -258,7 +302,8 @@ async function patchManual(body: PatchBody, slug: string, sentimentTags: string[
 
 async function patchCurated(body: PatchBody, slug: string, spec: RedactionSpec) {
   const id = body.id as string;
-  if (!(await getStoredEvent(id, slug))) {
+  const current = await getStoredEvent(id, slug);
+  if (!current) {
     return NextResponse.json({ error: 'not_found' }, { status: 404 });
   }
 
@@ -276,13 +321,28 @@ async function patchCurated(body: PatchBody, slug: string, spec: RedactionSpec) 
     return NextResponse.json({ error: 'invalid_type' }, { status: 400 });
   }
 
+  const date = typeof body.date === 'string' && body.date
+    ? clampIsoToToday(body.date)
+    : current.event.date;
+  const duration = durationFromBody(body, date);
+  if (!duration.ok) {
+    return NextResponse.json({ error: duration.error }, { status: 400 });
+  }
+  const nextDuration = duration.duration === undefined ? current.event.duration : duration.duration;
+  if (nextDuration?.endDate && nextDuration.endDate < date) {
+    return NextResponse.json({ error: 'duration_end_before_start' }, { status: 400 });
+  }
+
   const patch: EventPatch = {};
   const title = asLocale(body.title);
   const summary = asLocale(body.summary);
   const detail = asLocale(body.detail);
   const sourceLabel = asLocale(body.sourceLabel);
 
-  if (typeof body.date === 'string' && body.date) patch.date = clampIsoToToday(body.date);
+  if (typeof body.date === 'string' && body.date) patch.date = date;
+  if (duration.duration !== undefined || body.duration === false) {
+    patch.duration = duration.duration ?? null;
+  }
   if (title) patch.title = title;
   if (summary) patch.summary = summary;
   if (detail) patch.detail = detail;

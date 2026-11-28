@@ -5,7 +5,7 @@ import { ExternalLink } from 'lucide-react';
 import { useAppStore } from '@/store/useAppStore';
 import { useT } from '@/lib/i18n/useT';
 import {
-  formatEventDate,
+  formatEventRange,
   lobbyPeople,
   type TimelineEvent,
 } from '@/lib/data/trasparenza';
@@ -43,7 +43,7 @@ export function EventCard({ event }: { event: TimelineEvent }) {
             dateTime={event.date}
             className="font-mono text-[11px] tabular-nums text-muted-foreground"
           >
-            {formatEventDate(event.date, locale)}
+            {formatEventRange(event.date, event.duration, locale)}
           </time>
           <span
             className={cn(

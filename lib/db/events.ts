@@ -21,6 +21,8 @@ import { TIMELINE_SLUG, resolveTimelineId } from './timeline';
 type EventRow = {
   id: string;
   date: string;
+  is_duration: boolean;
+  end_date: string | null;
   axis_lens: string | null;
   axis_type: string;
   actor_id: string | null;
@@ -70,7 +72,7 @@ export type EventPatch = Omit<TimelineEventEdit, 'detail'> & {
 };
 
 const COLUMNS =
-  'id, date, axis_lens, axis_type, actor_id, person_id, title, summary, detail, quote, ' +
+  'id, date, is_duration, end_date, axis_lens, axis_type, actor_id, person_id, title, summary, detail, quote, ' +
   'sentiment_tag, amount_eur, source_label, source_url, origin, hidden, image_url, ' +
   'capability_scores, capability_domain, benchmark_label, benchmark_metric, modalities, ' +
   'created_at, updated_at';
@@ -87,6 +89,9 @@ function rowToStoredEvent(row: EventRow): StoredEvent {
     origin: row.origin === 'auto' ? 'auto' : 'editorial',
   };
 
+  if (row.is_duration) {
+    event.duration = row.end_date ? { endDate: row.end_date } : {};
+  }
   if (row.axis_lens) event.lens = row.axis_lens;
   if (row.actor_id) event.actorId = row.actor_id;
   if (row.person_id) event.personId = row.person_id;
@@ -119,6 +124,8 @@ export function eventToRow(
   return {
     id: event.id,
     date: event.date,
+    is_duration: event.duration !== undefined,
+    end_date: event.duration?.endDate ?? null,
     axis_lens: event.lens ?? null,
     axis_type: event.type,
     actor_id: event.actorId ?? null,
@@ -149,6 +156,10 @@ function patchToRow(patch: EventPatch) {
   const row: Record<string, unknown> = {};
 
   if (patch.date !== undefined) row.date = patch.date;
+  if (patch.duration !== undefined) {
+    row.is_duration = patch.duration !== null;
+    row.end_date = patch.duration?.endDate ?? null;
+  }
   if (patch.hidden !== undefined) row.hidden = patch.hidden;
   if (patch.type !== undefined) row.axis_type = patch.type;
   if (patch.lens !== undefined) row.axis_lens = patch.lens;
@@ -338,6 +349,7 @@ function storedToCreatedEvent(row: StoredEvent): CreatedEvent {
   };
 
   created.updatedAt = row.updatedAt;
+  if (event.duration) created.duration = event.duration;
   if (event.actorId) created.actorId = event.actorId;
   if (event.personId) created.personId = event.personId;
   if (event.detail) created.detail = event.detail;

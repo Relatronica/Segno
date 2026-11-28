@@ -64,6 +64,7 @@ function eventHaystack(
   const actor = event.actorId ? actors[event.actorId] : undefined;
   return haystack([
     event.date,
+    event.duration?.endDate,
     event.title.it,
     event.title.en,
     event.summary.it,
@@ -102,6 +103,19 @@ function signalHaystack(signal: AutoSignal, people: PersonMap, actors: ActorMap)
     actor?.name,
     actor?.shortName,
   ]);
+}
+
+function yearsCoveredByEvent(event: TimelineEvent): string[] {
+  const start = Number(event.date.slice(0, 4));
+  const currentYear = Number(localIsoDate().slice(0, 4));
+  const end = Math.min(
+    Number(event.duration?.endDate?.slice(0, 4) ?? currentYear),
+    currentYear,
+  );
+  if (!Number.isInteger(start) || !Number.isInteger(end) || end < start) {
+    return [event.date.slice(0, 4)];
+  }
+  return Array.from({ length: end - start + 1 }, (_, index) => String(start + index));
 }
 
 export default function TrasparenzaContent({
@@ -220,7 +234,7 @@ export default function TrasparenzaContent({
 
   const allYears = useMemo(() => {
     const years = [
-      ...events.map((e) => e.date.slice(0, 4)),
+      ...events.flatMap(yearsCoveredByEvent),
       ...autoSignals.map((s) => s.date.slice(0, 4)),
     ];
     return [...new Set(years)].sort();
@@ -432,7 +446,7 @@ export default function TrasparenzaContent({
       .sort((a, b) => a.date.localeCompare(b.date))
       .filter((e) => matchesTerms(eventHaystack(e, personMap, actorMap), needles))
       .filter((e) => selectedTypes.includes(e.type))
-      .filter((e) => selectedYears.includes(e.date.slice(0, 4)))
+      .filter((e) => yearsCoveredByEvent(e).some((year) => selectedYears.includes(year)))
       .filter((e) => {
         if (selectedActor === 'all') return true;
         if (!e.actorId) return true;

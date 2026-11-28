@@ -23,6 +23,7 @@ import {
   type CapabilityDomain,
   type Modality,
   formatEventDate,
+  formatEventRange,
   type LobbyPerson,
   type PositionStance,
   type TimelineEvent,
@@ -201,6 +202,8 @@ export type LaneTimelineHandle = {
 type LaneMark = {
   event: TimelineEvent;
   x: number;
+  /** End of an interval bar; undefined for point events. */
+  endX?: number;
   /** Which caption line inside the row the mark sits on. */
   line: number;
   /** Room for a short caption before the next mark: shown without hover. */
@@ -551,26 +554,48 @@ export const LaneTimeline = forwardRef<LaneTimelineHandle, Props>(function LaneT
     });
 
     /**
-     * Spread one lane's marks across its caption lines. A mark takes the line
-     * nearest the rail that leaves a full caption's width after the previous
-     * mark on it; only when every line is busy does it settle for the roomiest.
-     * That is what buys captions: the same pins, on separate runs.
+     * Spread marks across caption lines. Intervals reserve their full span;
+     * when they occupy every existing line, add a track rather than overlap.
      */
-    const buildMarks = (items: TimelineEvent[], lines: number, flat: boolean): LaneMark[] => {
+    const buildMarks = (
+      items: TimelineEvent[],
+      lines: number,
+      flat: boolean,
+    ): { marks: LaneMark[]; lines: number } => {
       const marks: LaneMark[] = items
-        .map((event) => ({ event, x: scale.xForDate(event.date), line: 0, room: false }))
+        .map((event) => ({
+          event,
+          x: scale.xForDate(event.date),
+          ...(event.duration
+            ? { endX: scale.xForDate(event.duration.endDate ?? scale.todayIso) }
+            : {}),
+          line: 0,
+          room: false,
+        }))
         .sort((a, b) => a.x - b.x || a.event.date.localeCompare(b.event.date));
 
       const order = Array.from({ length: lines }, (_, i) => i).sort(
         (a, b) => Math.abs(lineDy(a, lines, lineH)) - Math.abs(lineDy(b, lines, lineH)) || a - b,
       );
       const lastX = Array.from({ length: lines }, () => Number.NEGATIVE_INFINITY);
+      const intervalLine = Array.from({ length: lines }, () => false);
+      let actualLines = lines;
       for (const mark of marks) {
-        const free = order.find((i) => mark.x - lastX[i] >= labelGap);
-        const line =
-          free ?? order.reduce((best, i) => (lastX[i] < lastX[best] ? i : best), order[0]);
+        let line = order.find((i) => mark.x - lastX[i] >= labelGap);
+        if (
+          line === undefined &&
+          !flat &&
+          intervalLine.some((hasInterval, i) => hasInterval && lastX[i] > mark.x)
+        ) {
+          line = actualLines++;
+          lastX.push(Number.NEGATIVE_INFINITY);
+          intervalLine.push(false);
+          order.push(line);
+        }
+        line ??= order.reduce((best, i) => (lastX[i] < lastX[best] ? i : best), order[0]);
         mark.line = line;
-        lastX[line] = mark.x;
+        lastX[line] = mark.endX ?? mark.x;
+        intervalLine[line] = mark.endX !== undefined;
       }
 
       // Per line: a caption is worth it only where nothing follows within its
@@ -586,11 +611,12 @@ export const LaneTimeline = forwardRef<LaneTimelineHandle, Props>(function LaneT
           const next = list[i + 1];
           mark.room =
             !flat &&
+            !mark.event.duration &&
             (!next || next.x - mark.x >= labelGap) &&
             mark.x + labelGap <= scale.width;
         });
       }
-      return marks;
+      return { marks, lines: actualLines };
     };
 
     // One row per story of the field: the lens decides the row and the
@@ -609,11 +635,17 @@ export const LaneTimeline = forwardRef<LaneTimelineHandle, Props>(function LaneT
           ),
         };
       })
-      .filter((entry) => entry.items.length > 0)
+      .filter((entry) => entry.items.length > 0 || events.length === 0)
       .map(({ lens, items }) => {
         const collapsed = collapsedSet.has(lens);
         const lines = collapsed ? 1 : lineCount;
         const axis = lensAxes.get(lens);
+        const markLayout = buildMarks(items, lines, collapsed);
+        const baseHeight = collapsed
+          ? COLLAPSED_H
+          : lens === 'capabilities'
+            ? (rowH === ROW_H_MOBILE ? CAP_ROW_H_MOBILE : CAP_ROW_H_DESKTOP)
+            : rowH;
         return {
           key: `lens:${lens}`,
           lens,
@@ -623,12 +655,10 @@ export const LaneTimeline = forwardRef<LaneTimelineHandle, Props>(function LaneT
           collapsed,
           height: collapsed
             ? COLLAPSED_H
-            : lens === 'capabilities'
-              ? (rowH === ROW_H_MOBILE ? CAP_ROW_H_MOBILE : CAP_ROW_H_DESKTOP)
-              : rowH,
-          lines,
+            : Math.max(baseHeight, markLayout.lines * lineH + lanePadY * 2),
+          lines: markLayout.lines,
           count: items.length,
-          marks: buildMarks(items, lines, collapsed),
+          marks: markLayout.marks,
         };
       });
 
@@ -727,6 +757,7 @@ export const LaneTimeline = forwardRef<LaneTimelineHandle, Props>(function LaneT
     collapsedSet,
     zoom,
     lineH,
+    lanePadY,
     labelGap,
     enabledModalities,
     spec,
@@ -1459,6 +1490,31 @@ export const LaneTimeline = forwardRef<LaneTimelineHandle, Props>(function LaneT
                     );
                   })}
                 {lane.marks.map((mark) => {
+                  if (mark.endX === undefined) return null;
+                  const top = `calc(50% + ${lineDy(mark.line, lane.lines, lineH)}px)`;
+                  return (
+                    <span
+                      key={`duration-${mark.event.id}`}
+                      aria-hidden
+                      className="pointer-events-none absolute z-10 -translate-y-1/2 rounded-full opacity-70"
+                      style={{
+                        left: mark.x,
+                        top,
+                        width: Math.max(3, mark.endX - mark.x),
+                        height: lane.collapsed ? 3 : 7,
+                        backgroundColor: lane.accent,
+                        opacity: hoveredId === mark.event.id || scrubId === mark.event.id ? 1 : 0.7,
+                        boxShadow:
+                          activeId === mark.event.id ||
+                          hoveredId === mark.event.id ||
+                          scrubId === mark.event.id
+                            ? `0 0 0 2px ${lane.accent}55, 0 0 8px ${lane.accent}88`
+                            : undefined,
+                      }}
+                    />
+                  );
+                })}
+                {lane.marks.map((mark) => {
                   const { event } = mark;
                   const isActive = activeId === event.id;
                   const isScrubbed = scrubId === event.id;
@@ -1509,7 +1565,7 @@ export const LaneTimeline = forwardRef<LaneTimelineHandle, Props>(function LaneT
                         height: 36,
                       }}
                       aria-pressed={isActive}
-                      aria-label={`${formatEventDate(event.date, locale)} — ${event.title[locale]}`}
+                      aria-label={`${formatEventRange(event.date, event.duration, locale)} — ${event.title[locale]}`}
                     >
                       {lane.collapsed ? (
                         // The strip holds marks, not faces or brand tiles: same
@@ -1694,7 +1750,7 @@ export const LaneTimeline = forwardRef<LaneTimelineHandle, Props>(function LaneT
                         }}
                       >
                         <p className="font-mono tl-fs-9 text-muted-foreground">
-                          {formatEventDate(event.date, locale)}
+                          {formatEventRange(event.date, event.duration, locale)}
                           {' · '}
                           {detailLabel}
                           {person ? ` · ${person.shortName}` : ''}

@@ -12,6 +12,7 @@ import { db } from './client';
 export const TIMELINE_SLUG = 'sentiment';
 export const CYBERSECURITY_SLUG = 'cybersecurity';
 export const DATACENTER_SLUG = 'datacenter';
+export const WORK_AUTOMATION_SLUG = 'work-automation';
 export const TEMPLATE_SLUG = 'sei-lenti';
 export const WORKSPACE_NAME = 'Segno';
 

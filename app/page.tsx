@@ -12,7 +12,7 @@ export default function Home() {
         data={{
           '@context': 'https://schema.org',
           '@type': 'Dataset',
-          name: `${SITE_NAME} — Timeline sistemiche con fonti`,
+          name: `${SITE_NAME} — Sistemi complessi, dati storici verificabili`,
           description: SITE_DESCRIPTION,
           url: SITE_URL,
           creator: {

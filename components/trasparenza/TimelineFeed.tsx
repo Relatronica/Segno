@@ -5,6 +5,7 @@ import { ExternalLink, Link2, type LucideIcon } from 'lucide-react';
 import {
   formatAmount,
   formatEventDate,
+  formatEventRange,
   MODALITY_META,
   orderedModalities,
   type LobbyPerson,
@@ -384,6 +385,14 @@ export function TimelineFeed({
                             >
                               {event.title[locale]}
                             </span>
+                            {event.duration && (
+                              <time
+                                dateTime={event.date}
+                                className="mt-1 block font-mono text-[10px] tabular-nums text-muted-foreground"
+                              >
+                                {formatEventRange(event.date, event.duration, locale)}
+                              </time>
+                            )}
 
                             {!active && (
                               <span className="mt-0.5 line-clamp-2 block text-[12px] leading-snug text-muted-foreground">

@@ -57,6 +57,8 @@ type TimelineChoice = { slug: string; name: LocaleText };
 
 type CuratedDraft = {
   date?: string;
+  duration?: boolean;
+  endDate?: string;
   title?: LocaleText;
   summary?: LocaleText;
   quote?: LocaleText;
@@ -72,6 +74,8 @@ type CuratedDraft = {
 type ManualDraft = {
   id?: string;
   date: string;
+  duration: boolean;
+  endDate: string;
   /** Chiave di corsia dichiarata dallo spec della timeline attiva. */
   lens: string;
   type: EventType;
@@ -132,6 +136,8 @@ function sentimentLabel(sentiments: Record<SentimentTag, string>, key: string): 
 function emptyManualDraft(spec: RedactionSpec): ManualDraft {
   return {
     date: localIsoDate(),
+    duration: false,
+    endDate: '',
     lens: spec.lenses[0]?.key ?? '',
     type: (spec.eventTypes[0] as EventType | undefined) ?? 'milestone',
     titleIt: '',
@@ -156,6 +162,8 @@ function draftFromEvent(e: CreatedEvent): ManualDraft {
   return {
     id: e.id,
     date: e.date,
+    duration: e.duration !== undefined,
+    endDate: e.duration?.endDate ?? '',
     lens: e.lens,
     type: e.type,
     titleIt: e.title.it,
@@ -446,6 +454,13 @@ export default function RedazioneContent() {
     if (!pin) return;
     const draft = curatedDrafts[id] || {};
     const event = pin.event;
+    const startDate = draft.date ?? event.date;
+    const isDuration = draft.duration ?? (event.duration !== undefined);
+    const endDate = isDuration ? (draft.endDate ?? event.duration?.endDate ?? '') : '';
+    if (endDate && endDate < startDate) {
+      setMessage(t.redazione.durationDateError);
+      return;
+    }
 
     setMessage(null);
     setSavingId(id);
@@ -456,7 +471,9 @@ export default function RedazioneContent() {
         id,
         timeline: slug,
         hidden,
-        date: draft.date ?? event.date,
+        date: startDate,
+        duration: isDuration,
+        endDate: endDate || null,
         title: draft.title ?? event.title,
         summary: draft.summary ?? event.summary,
         quote: draft.quote ?? event.quote ?? null,
@@ -499,6 +516,10 @@ export default function RedazioneContent() {
       setMessage(t.redazione.sentimentNeedsQuote);
       return;
     }
+    if (draft.duration && draft.endDate && draft.endDate < draft.date) {
+      setMessage(t.redazione.durationDateError);
+      return;
+    }
 
     setMessage(null);
     setManualSaving(true);
@@ -509,6 +530,8 @@ export default function RedazioneContent() {
         id: draft.id,
         timeline: slug,
         date: draft.date,
+        duration: draft.duration,
+        endDate: draft.duration ? (draft.endDate || null) : null,
         lens: draft.lens,
         type: draft.type,
         title: { it: draft.titleIt, en: draft.titleEn },
@@ -1587,6 +1610,28 @@ function CuratedCard({
                 onChange={(e) => onDraft({ date: e.target.value })}
               />
             </div>
+            <label className="flex min-h-9 items-center gap-2 text-sm text-muted-foreground">
+              <input
+                type="checkbox"
+                checked={draft.duration ?? (event.duration !== undefined)}
+                onChange={(e) => onDraft({ duration: e.target.checked })}
+                className="accent-foreground"
+              />
+              {t.redazione.duration}
+            </label>
+            {(draft.duration ?? (event.duration !== undefined)) && (
+              <div className="space-y-2">
+                <Label htmlFor={`c-end-date-${event.id}`}>{t.redazione.endDate}</Label>
+                <Input
+                  id={`c-end-date-${event.id}`}
+                  type="date"
+                  min={draft.date ?? event.date}
+                  max={localIsoDate()}
+                  value={draft.endDate ?? event.duration?.endDate ?? ''}
+                  onChange={(e) => onDraft({ endDate: e.target.value })}
+                />
+              </div>
+            )}
             <div className="space-y-2">
               <Label htmlFor={`c-person-${event.id}`}>{t.redazione.person}</Label>
               <select
@@ -1777,6 +1822,28 @@ function ManualForm({
             onChange={(e) => onChange({ date: e.target.value })}
           />
         </div>
+        <label className="flex min-h-9 items-center gap-2 text-sm text-muted-foreground">
+          <input
+            type="checkbox"
+            checked={draft.duration}
+            onChange={(e) => onChange({ duration: e.target.checked })}
+            className="accent-foreground"
+          />
+          {t.redazione.duration}
+        </label>
+        {draft.duration && (
+          <div className="space-y-2">
+            <Label htmlFor="m-end-date">{t.redazione.endDate}</Label>
+            <Input
+              id="m-end-date"
+              type="date"
+              min={draft.date}
+              max={localIsoDate()}
+              value={draft.endDate}
+              onChange={(e) => onChange({ endDate: e.target.value })}
+            />
+          </div>
+        )}
         <div className="space-y-2">
           <Label htmlFor="m-lens">{t.redazione.lens}</Label>
           <select

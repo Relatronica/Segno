@@ -6,7 +6,7 @@ import { useAppStore } from '@/store/useAppStore';
 import { useT } from '@/lib/i18n/useT';
 import {
   formatAmount,
-  formatEventDate,
+  formatEventRange,
   lobbyPeople,
   MODALITY_META,
   orderedModalities,
@@ -114,7 +114,7 @@ export function EventDetailPanel({ event, theme }: Props) {
         dateTime={event.date}
         className="mt-4 block font-mono text-[12px] tabular-nums text-muted-foreground"
       >
-        {formatEventDate(event.date, locale)}
+        {formatEventRange(event.date, event.duration, locale)}
       </time>
 
       <h1 className="mt-1.5 text-3xl leading-tight text-foreground sm:text-4xl">

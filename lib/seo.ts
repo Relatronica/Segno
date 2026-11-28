@@ -1,9 +1,9 @@
 export const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL || 'https://segno.app';
 export const SITE_NAME = 'Segno';
-export const SITE_TAGLINE = 'Timeline sistemiche di fatti complessi, con fonti';
+export const SITE_TAGLINE = 'Sistemi complessi, dati storici verificabili';
 export const SITE_TITLE = `${SITE_NAME} — ${SITE_TAGLINE}`;
 export const SITE_DESCRIPTION =
-  'Segno ordina fatti complessi su timeline verificabili: vulnerabilità e incidenti, decisioni pubbliche, mercati e politiche, ogni segno con una fonte stabile.';
+  'Segno sta costruendo un’infrastruttura aperta per rappresentare e comprendere sistemi complessi nel tempo, attraverso timeline, lenti di lettura esplicite e dati storici verificabili.';
 
 /** Public repository and license tags shown in the UI (AGPL section 13). */
 export const SOURCE_URL = 'https://github.com/Relatronica/Segno';

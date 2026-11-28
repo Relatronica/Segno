@@ -220,6 +220,8 @@ export const ALL_POSITION_STANCES: PositionStance[] = [
 export type TimelineEvent = {
   id: string;
   date: string; // ISO YYYY-MM-DD
+  /** Presence distinguishes a duration from a point; missing end means ongoing. */
+  duration?: { endDate?: string };
   type: EventType;
   /**
    * Reading lens. Optional on the legacy curated pins, where `lensOf` derives
@@ -2640,9 +2642,24 @@ export function formatAmount(amount: number, locale: "it" | "en"): string {
 }
 
 export function formatEventDate(date: string, locale: "it" | "en"): string {
+  const [year, month, day] = date.split("-").map(Number);
   return new Intl.DateTimeFormat(locale === "it" ? "it-IT" : "en-GB", {
     year: "numeric",
     month: "short",
     day: "numeric",
-  }).format(new Date(date));
+  }).format(new Date(year, month - 1, day));
+}
+
+export function formatEventRange(
+  date: string,
+  duration: TimelineEvent["duration"],
+  locale: "it" | "en",
+): string {
+  if (!duration) return formatEventDate(date, locale);
+  const end = duration.endDate
+    ? formatEventDate(duration.endDate, locale)
+    : locale === "it"
+      ? "in corso"
+      : "ongoing";
+  return `${formatEventDate(date, locale)} – ${end}`;
 }

@@ -12,8 +12,8 @@ export const homeFaqs: FaqItem[] = [
       en: 'What is Segno?',
     },
     answer: {
-      it: 'Segno costruisce timeline di sistemi complessi. Ogni dominio usa assi propri: IA, cybersicurezza e data center hanno oggi corsie diverse, ma condividono il metodo. Ogni segno è un fatto verificabile con una fonte stabile.',
-      en: 'Segno builds timelines of complex systems. Each domain uses its own axes: AI, cybersecurity and data centres currently have different lanes, but share the same method. Every mark is a verifiable fact with a stable source.'
+      it: 'Segno sta costruendo un’infrastruttura aperta per rappresentare e comprendere sistemi complessi nel tempo. Oggi lo fa con timeline dedicate a IA, cybersicurezza e data center: ogni dominio ha lenti proprie e ogni voce rimanda a una fonte verificabile.',
+      en: 'Segno is building an open infrastructure for representing and understanding complex systems over time. Today it does this through dedicated timelines for AI, cybersecurity and data centres: each domain has its own lenses, and every entry points to a verifiable source.'
     },
   },
   {
@@ -23,8 +23,8 @@ export const homeFaqs: FaqItem[] = [
       en: 'What are timeline “lenses”?',
     },
     answer: {
-      it: 'Sono gli assi di lettura di una timeline. Nell’IA sono modelli, capacità, ricerca, mercato, cultura e politica; nella cybersicurezza vulnerabilità, attacchi, attori, difese e politica; nei data center energia, rete, territorio e regolazione. Le lenti cambiano dominio, ma ogni segno resta verificabile e filtrabile.',
-      en: 'They are a timeline’s reading axes. In AI they are models, capabilities, research, business, culture and policy; in cybersecurity they are vulnerabilities, attacks, actors, defence and policy; in data centres they are energy, grid, territory and regulation. Lenses change with the domain, but every mark remains verifiable and filterable.'
+      it: 'Sono assi espliciti che organizzano fatti dello stesso sistema secondo dimensioni diverse. Nell’IA, per esempio, distinguono modelli, capacità, ricerca, mercato, cultura e politica. Aiutano a confrontare cambiamenti e punti di vista; da sole non stabiliscono rapporti di causa.',
+      en: 'They are explicit axes that organise facts about the same system across different dimensions. In AI, for example, they distinguish models, capabilities, research, business, culture and policy. They help compare changes and perspectives; they do not establish causal relationships on their own.'
     },
   },
   {
@@ -45,8 +45,8 @@ export const homeFaqs: FaqItem[] = [
       en: 'Do you prove a causal link between the events?',
     },
     answer: {
-      it: 'No — e lo diciamo chiaramente. Mettiamo sullo stesso asse fatti verificabili, in ordine cronologico. La vicinanza nel tempo aiuta a leggere eventi correlati o contrastanti; non dimostra causalità e non sostituisce l’analisi tecnica o giuridica.',
-      en: 'No — and we say so clearly. We place verifiable facts on one axis, in chronological order. Temporal proximity helps readers compare related or contrasting events; it does not prove causation or replace technical or legal analysis.'
+      it: 'No. Le timeline mettono in relazione temporale fatti verificabili; lenti e fonti aiutano a confrontarli e a formulare domande. La vicinanza o la successione tra eventi non dimostra un nesso causale e non sostituisce l’analisi tecnica o giuridica.',
+      en: 'No. Timelines place verifiable facts in temporal relation; lenses and sources help compare them and raise questions. Proximity or sequence between events does not prove causation and does not replace technical or legal analysis.'
     },
   },
   {
@@ -56,8 +56,8 @@ export const homeFaqs: FaqItem[] = [
       en: 'Where does the information come from?',
     },
     answer: {
-      it: 'Ogni punto ha un link stabile. Preferiamo fonti istituzionali, registri pubblici, documenti con accesso agli atti e giornalismo citabile. Le dichiarazioni includono una citazione verificabile.',
-      en: 'Every pin has a stable link. We prefer institutional sources, public registers, freedom-of-information documents and citable journalism. Statements include a verifiable quote.',
+      it: 'Ogni punto rimanda alla fonte usata per documentarlo. Privilegiamo fonti istituzionali, registri pubblici, documenti ottenuti con accesso agli atti e giornalismo citabile. Per le dichiarazioni riportiamo una citazione verificabile.',
+      en: 'Every entry links to the source used to document it. We prioritise institutional sources, public registers, freedom-of-information documents and citable journalism. For statements, we include a verifiable quote.',
     },
   },
   {

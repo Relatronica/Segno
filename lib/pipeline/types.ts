@@ -48,6 +48,7 @@ export type SentimentCandidate = {
 /** Overlay applied on top of curated events in `lib/data/trasparenza.ts`. */
 export type TimelineEventEdit = {
   date?: string;
+  duration?: { endDate?: string } | null;
   actorId?: string | null;
   personId?: string | null;
   title?: LocaleText;
@@ -111,6 +112,7 @@ export type CreatedEvent = {
   createdAt: string;
   updatedAt?: string;
   date: string;
+  duration?: { endDate?: string };
   type: EventType;
   /** Chiave di corsia come la dichiara lo spec della timeline, non un'unione. */
   lens: string;
