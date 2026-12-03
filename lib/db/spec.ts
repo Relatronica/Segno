@@ -221,8 +221,8 @@ export async function loadTimelineSpec(slug: string): Promise<TimelineSpec | nul
 /**
  * I menù della redazione per una timeline: le corsie, le forme, i toni e il
  * cast che quella timeline dichiara. L'editor di una seconda timeline vede le
- * sue chiavi, mai quelle della flagship. `flagship` distingue l'unica timeline
- * che ha la coda di scoperta e i temi curati.
+ * sue chiavi, mai quelle della flagship. `flagship` distingue la timeline con
+ * temi curati; la discovery è disponibile per ogni timeline.
  */
 export async function loadRedactionSpec(slug: string): Promise<RedactionSpec | null> {
   const spec = await loadTimelineSpec(slug);

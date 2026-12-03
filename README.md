@@ -40,14 +40,14 @@ Numbers on the homepage are not copy: add an event and they update by themselves
 
 ## Editorial pipeline
 
-`lib/pipeline/` discovers statements from RSS feeds on allowlisted hosts (`lib/pipeline/sources.ts`).
+`lib/pipeline/` discovers items from timeline-specific RSS feeds on allowlisted hosts (`lib/pipeline/profiles.ts`, `lib/pipeline/sources.ts`). Each registered timeline has its own discovery profile and stores candidates and automatic signals under its timeline id.
 
 Two streams:
 
 - **Automatic signals.** A headline naming a tracked person becomes an entry in the automatic log. It has no quote, so it carries no tone and stays out of the tone curve: the tone of a headline is not the position of the person it names. Editors can hide the item or promote it into the queue.
 - **Editorial queue.** Other candidates stay `pending`. Publishing requires a quote: only that quote becomes a point on the curve.
 
-The workflow `.github/workflows/pipeline-discover.yml` calls `POST /api/pipeline/discover` once a day (06:30 UTC). The scan collects headlines that name tracked people; the tone tag stays a suggestion shown in the newsroom, never applied automatically to log entries.
+The workflow `.github/workflows/pipeline-discover.yml` calls `POST /api/pipeline/discover` for each configured timeline once a day (06:30 UTC). Editors can run the same scan manually from `/redazione`. New items remain in that timeline's editorial queue or automatic diary; the scan does not publish queue candidates or assign sentiment automatically.
 
 - Store: Netlify Blobs in production, `.data/pipeline-store.json` locally (`candidates` and `signals`)
 - UI: `/redazione` behind `PIPELINE_SECRET`

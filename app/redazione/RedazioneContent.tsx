@@ -358,7 +358,7 @@ export default function RedazioneContent() {
     try {
       const active = await loadRedaction(next, requestId);
       if (!active || timelineRequest.current !== requestId) return;
-      setFilter(active.flagship ? 'queue' : 'live');
+      setFilter(active.flagship ? 'queue' : 'auto');
       await loadData(active.slug, requestId);
     } catch {
       setMessage(t.redazione.loadError);

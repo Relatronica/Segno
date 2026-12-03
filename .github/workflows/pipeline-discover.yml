@@ -1,4 +1,4 @@
-name: Daily sentiment discovery
+name: Daily timeline discovery
 
 on:
   schedule:
@@ -12,7 +12,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        timeline: [sentiment, cybersecurity, datacenter]
+        timeline: [sentiment, cybersecurity, datacenter, work-automation]
     steps:
       - name: Discover candidates and automatic signals
         env:

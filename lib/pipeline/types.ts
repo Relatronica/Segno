@@ -136,7 +136,7 @@ export type CreatedEvent = {
 export type RedactionSpec = {
   slug: string;
   name: LocaleText;
-  /** The flagship alone has the discovery queue and the curated themes. */
+  /** The flagship has curated themes; discovery queues exist for every timeline. */
   flagship: boolean;
   lenses: { key: string; label: LocaleText }[];
   eventTypes: string[];

@@ -1,6 +1,11 @@
 import type { EventType } from '@/lib/data/trasparenza';
 import type { DiscoverFeed } from './feeds';
-import { CYBERSECURITY_SLUG, DATACENTER_SLUG, TIMELINE_SLUG } from '@/lib/db/timeline';
+import {
+  CYBERSECURITY_SLUG,
+  DATACENTER_SLUG,
+  TIMELINE_SLUG,
+  WORK_AUTOMATION_SLUG,
+} from '@/lib/db/timeline';
 
 export type DiscoveryLaneRule = {
   lens: string;
@@ -100,6 +105,61 @@ export const DISCOVERY_PROFILES: Record<string, DiscoveryProfile> = {
       'radiocor.ilsole24ore.com', 'repubblica.it', 'corriere.it', 'lastampa.it', 'ilgiorno.it',
       'milanofinanza.it', 'corrierecomunicazioni.it', 'canaleenergia.com', 'theinnovationgroup.it',
       'reuters.com', 'europa.eu',
+    ],
+  },
+  [WORK_AUTOMATION_SLUG]: {
+    slug: WORK_AUTOMATION_SLUG,
+    feeds: [
+      googleNews(
+        '("artificial intelligence" OR automation OR robotics) (workplace OR workers OR employment OR jobs)',
+        'Work & automation — technologies',
+        'technologies',
+        'milestone',
+        'work-technologies',
+      ),
+      googleNews(
+        '(automation OR robotics OR "artificial intelligence") (manufacturing OR logistics OR healthcare OR retail) (workers OR jobs OR employment)',
+        'Work & automation — sectors',
+        'sectors',
+        'milestone',
+        'work-sectors',
+      ),
+      googleNews(
+        '("AI Act" OR "algorithmic management" OR "automated decision-making" OR "labor law") (work OR employment OR workers)',
+        'Work & automation — rules',
+        'rules',
+        'legislative',
+        'work-rules',
+      ),
+      googleNews(
+        '(automation OR "artificial intelligence") (layoffs OR hiring OR workforce OR jobs) company',
+        'Work & automation — company announcements',
+        'companies',
+        'milestone',
+        'work-companies',
+      ),
+      googleNews(
+        '(automation OR "artificial intelligence") (union OR workers OR workplace) (says OR warns OR statement)',
+        'Work & automation — public discourse',
+        'discourse',
+        'statement',
+        'work-discourse',
+      ),
+    ],
+    laneRules: [
+      { lens: 'rules', type: 'legislative', re: /\b(law|legislation|directive|regulation|bill|contract|bargaining|union|act)\b/i },
+      { lens: 'companies', type: 'milestone', re: /\b(layoff|redundan|workforce|hiring|job cuts|restructur|company)\b/i },
+      { lens: 'sectors', type: 'milestone', re: /\b(manufactur|logistics|healthcare|retail|transport|sector|occupation)\b/i },
+      { lens: 'discourse', type: 'statement', re: /\b(says|said|warns|statement|workers|union|survey|opinion)\b/i },
+      { lens: 'technologies', type: 'milestone', re: /\b(automation|robot|artificial intelligence| AI |machine learning|deployment|adoption)\b/i },
+    ],
+    topicWords: /(?=.*\b(?:work|worker|workplace|employment|job|jobs|labor|labour|occupation|workforce|union)\b)(?=.*\b(?:automation|automated|robot|robotics|artificial intelligence|AI|algorithmic|machine learning)\b)/i,
+    allowedHosts: [
+      'ilo.org', 'oecd.org', 'eurofound.europa.eu', 'ec.europa.eu', 'europa.eu',
+      'dol.gov', 'bls.gov', 'gov.uk', 'acas.org.uk', 'congress.gov',
+      'reuters.com', 'apnews.com', 'bloomberg.com', 'ft.com', 'wsj.com',
+      'nytimes.com', 'theguardian.com', 'bbc.com', 'bbc.co.uk', 'politico.eu',
+      'euractiv.com', 'cnbc.com', 'techcrunch.com', 'theverge.com', 'wired.com',
     ],
   },
 };

@@ -37,13 +37,11 @@ export async function GET(request: Request) {
   const status = url.searchParams.get('status') as CandidateStatus | null;
   const slug = url.searchParams.get('timeline')?.trim() || TIMELINE_SLUG;
 
-  // La coda — candidati e diario automatico — è della flagship: le altre
-  // timeline si redigono a mano. I pin curati e quelli scritti a mano invece
-  // seguono lo slug, perché ogni timeline ha i suoi.
-  const flagship = slug === TIMELINE_SLUG;
+  // Candidati e diario automatico sono isolati per timeline. I pin curati e
+  // quelli scritti a mano seguono lo stesso slug.
   const [all, signals, curated, manual] = await Promise.all([
-    flagship ? listCandidates(undefined, slug) : Promise.resolve([]),
-    flagship ? listSignals(slug) : Promise.resolve([]),
+    listCandidates(undefined, slug),
+    listSignals(slug),
     listCuratedPins(slug),
     listManualEvents(slug),
   ]);
