@@ -3,13 +3,13 @@ import { cyberEvents } from '@/lib/data/cyber-history';
 import { dcEvents } from '@/lib/data/dc-history';
 import {
   workAutomationEvents,
-  workAutomationTechnologyDrafts,
+  workAutomationTechnologyEvents,
 } from '@/lib/data/work-automation-history';
 import { aiSpec } from '@/specs/ai';
 import { cybersecuritySpec } from '@/specs/cybersecurity';
 import { datacenterSpec } from '@/specs/datacenter';
 import { workAutomationSpec } from '@/specs/work-automation';
-import { seedEvents, type SeedEvent } from '@/lib/db/events';
+import { deleteEvent, getStoredEvent, seedEvents, type SeedEvent } from '@/lib/db/events';
 import { seedSpec } from '@/lib/db/spec';
 import { seedThesisReadings } from '@/lib/db/theses';
 import {
@@ -81,24 +81,42 @@ async function main() {
   const dcPinsWritten = await seedEvents(dcPins, DATACENTER_SLUG);
   console.log(`datacenter events · ${dcPinsWritten} righe`);
 
-  // The fourth timeline uses sourced intervals and point events for
-  // announcements and statements.
+  // The fourth timeline maps global technology milestones and US-focused
+  // work impacts and responses.
   const workId = await ensureTimeline(WORK_AUTOMATION_SLUG, workAutomationSpec.track.name);
   console.log(`tenant pronto · timeline "${WORK_AUTOMATION_SLUG}" = ${workId}`);
 
   const workSpecResult = await seedSpec(workId, workAutomationSpec);
   console.log(`work automation spec · ${workSpecResult.axes} assi · ${workSpecResult.bands} bande`);
 
+  const retiredDraftIds = [
+    'work-draft-1952-numerical-control',
+    'work-draft-1959-business-mainframe',
+    'work-draft-1961-industrial-robot',
+    'work-draft-1967-automated-teller-machine',
+    'work-draft-1969-programmable-logic-controller',
+    'work-draft-1971-network-email',
+    'work-draft-1974-retail-barcode-scanning',
+    'work-draft-1979-electronic-spreadsheet',
+    'work-draft-1991-world-wide-web',
+    'work-draft-2006-cloud-computing',
+  ];
+  let retiredDrafts = 0;
+  for (const id of retiredDraftIds) {
+    const stored = await getStoredEvent(id, WORK_AUTOMATION_SLUG);
+    if (stored?.hidden && !stored.edited && stored.event.sourceUrl === 'https://example.org/') {
+      if (await deleteEvent(id, WORK_AUTOMATION_SLUG)) retiredDrafts += 1;
+    }
+  }
+  console.log(`work automation retired placeholder drafts · ${retiredDrafts} righe`);
+
   const workPins: SeedEvent[] = workAutomationEvents.map((event) => ({ event }));
   const workPinsWritten = await seedEvents(workPins, WORK_AUTOMATION_SLUG);
   console.log(`work automation events · ${workPinsWritten} righe`);
 
-  const technologyDrafts: SeedEvent[] = workAutomationTechnologyDrafts.map((event) => ({
-    event,
-    hidden: true,
-  }));
-  const technologyDraftsWritten = await seedEvents(technologyDrafts, WORK_AUTOMATION_SLUG);
-  console.log(`work automation technology drafts · ${technologyDraftsWritten} righe (nascoste)`);
+  const technologyEvents: SeedEvent[] = workAutomationTechnologyEvents.map((event) => ({ event }));
+  const technologyEventsWritten = await seedEvents(technologyEvents, WORK_AUTOMATION_SLUG);
+  console.log(`work automation technology map · ${technologyEventsWritten} righe`);
 }
 
 main().catch((error) => {

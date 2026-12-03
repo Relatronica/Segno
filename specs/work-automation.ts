@@ -1,8 +1,8 @@
 import type { TimelineSpec } from '@/lib/trasparenza/spec';
 
 /**
- * Global timeline of work and automation. Cross-border technology and sector
- * changes share a frame with jurisdiction-specific rules and negotiations.
+ * Global technology milestones, paired with work impacts and responses focused
+ * primarily on the United States.
  */
 export const workAutomationSpec: TimelineSpec = {
   track: {
@@ -10,14 +10,14 @@ export const workAutomationSpec: TimelineSpec = {
     slug: 'work-automation',
     name: { it: 'Lavoro e automazione', en: 'Work & Automation' },
     shortName: 'Lavoro',
-    period: { it: '1760 — oggi', en: '1760 — today' },
+    period: { it: '1769 — oggi', en: '1769 — today' },
     intro: {
-      it: 'Tecnologie, trasformazioni di settori, regole, scelte aziendali e discorso pubblico sul lavoro. I periodi descrivono intervalli documentati; le norme indicano sempre la giurisdizione.',
-      en: 'Technologies, sector transformations, rules, company decisions and public discourse about work. Periods describe sourced intervals; regulation always names its jurisdiction.',
+      it: 'Una mappa delle grandi tecnologie globali e, su un binario distinto, delle loro interazioni con il lavoro: impatti osservati soprattutto negli Stati Uniti, annunci aziendali, regole e contrattazione. Ogni data indica il fatto documentato, non l’inizio universale di una tecnologia.',
+      en: 'A map of major global technologies and, on a separate track, their interactions with work: impacts observed primarily in the United States, company announcements, rules and bargaining. Each date marks a documented event, not the universal beginning of a technology.',
     },
     disclaimer: {
-      it: 'Una sequenza temporale non dimostra che l’automazione abbia causato una variazione occupazionale. Le fasi di ricerca, adozione e maturità sono voci editoriali distinte, da sostenere con fonti; leggi e contratti sono circoscritti alla giurisdizione indicata.',
-      en: 'Chronology does not establish that automation caused an employment change. Research, adoption and maturity phases are distinct editorial records that need sources; laws and agreements are limited to the stated jurisdiction.',
+      it: 'La successione temporale non dimostra che una tecnologia abbia causato una variazione occupazionale. Invenzione, brevetto, presentazione, adozione e impatto sono fatti distinti; ogni conclusione causale deve essere attribuita allo studio che la sostiene. Le regole riportano la propria giurisdizione e il proprio stato.',
+      en: 'Chronology alone does not establish that a technology caused an employment change. Invention, patent, launch, adoption and impact are distinct facts; causal conclusions must be attributed to the study supporting them. Rules name their jurisdiction and status.',
     },
     filterTypes: ['milestone', 'legislative', 'meeting', 'spending', 'statement'],
     peopleIds: [],
@@ -28,17 +28,17 @@ export const workAutomationSpec: TimelineSpec = {
       key: 'technologies',
       label: { it: 'Tecnologie', en: 'Technologies' },
       blurb: {
-        it: 'Fasi documentate di ricerca, adozione e maturità di tecnologie che cambiano l’organizzazione del lavoro.',
-        en: 'Sourced research, adoption and maturity phases of technologies that change how work is organised.',
+        it: 'Tappe globali documentate in meccanizzazione, agricoltura, materiali, energia, trasporti, medicina, produzione, commercio, comunicazioni e informatica, fino a cloud e intelligenza artificiale. La corsia distingue brevetti, dimostrazioni, scoperte, pubblicazioni e lanci.',
+        en: 'Sourced global milestones in mechanisation, agriculture, materials, energy, transport, medicine, manufacturing, commerce, communications and computing through cloud and artificial intelligence. This lane distinguishes patents, demonstrations, discoveries, publications and launches.',
       },
       color: '#3b6fe0',
     },
     {
       key: 'sectors',
-      label: { it: 'Settori e mestieri', en: 'Sectors & occupations' },
+      label: { it: 'Impatto sul lavoro', en: 'Work impacts' },
       blurb: {
-        it: 'Trasformazioni osservabili in comparti e professioni, senza attribuire causalità per sola coincidenza temporale.',
-        en: 'Observable transformations in sectors and occupations, without inferring causation from timing alone.',
+        it: 'Dati e studi su occupazione, salari, mansioni e settori, con priorità agli Stati Uniti. Una correlazione o una serie storica non prova da sola un effetto causale della tecnologia.',
+        en: 'Data and studies on employment, wages, tasks and sectors, prioritising the United States. A correlation or time series alone does not prove a causal technology effect.',
       },
       color: '#0f9d8f',
     },
@@ -46,17 +46,17 @@ export const workAutomationSpec: TimelineSpec = {
       key: 'rules',
       label: { it: 'Regolazione e contrattazione', en: 'Regulation & bargaining' },
       blurb: {
-        it: 'Leggi, contratti collettivi, accordi e scioperi; ogni regola riporta il proprio ambito geografico.',
-        en: 'Laws, collective agreements, bargaining and strikes; every rule names its geographic scope.',
+        it: 'Leggi, standard, contratti collettivi e azione sindacale, soprattutto negli Stati Uniti. Distingue norme vincolanti, proposte e linee guida.',
+        en: 'Laws, standards, collective agreements and labour action, primarily in the United States. Distinguishes binding rules, proposals and guidance.',
       },
       color: '#b3382c',
     },
     {
       key: 'companies',
-      label: { it: 'Annunci aziendali', en: 'Company announcements' },
+      label: { it: 'Annunci e scelte aziendali', en: 'Company announcements & decisions' },
       blurb: {
-        it: 'Piani di esuberi, ristrutturazioni e introduzione di sistemi automatici, come fatti puntuali.',
-        en: 'Layoff plans, restructuring and deployment of automated systems, recorded as point events.',
+        it: 'Acquisizioni, investimenti, piani di assunzione o riduzione del personale e introduzione di sistemi, registrati come dichiarazioni dell’azienda. Non dimostrano da soli un impatto realizzato.',
+        en: 'Acquisitions, investments, hiring or workforce-reduction plans and system deployments, recorded as company statements. They do not by themselves prove realised impact.',
       },
       color: '#7c3aed',
     },
