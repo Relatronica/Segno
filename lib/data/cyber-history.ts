@@ -1264,6 +1264,30 @@ export const cyberEvents: TimelineEvent[] = [
     sourceUrl: "https://www.cisa.gov/news-events/cybersecurity-advisories/aa26-097a",
   },
   {
+    id: "cyber-2026-iocta-ai",
+    date: "2026-04-28",
+    type: "milestone",
+    lens: "difese",
+    actorId: "europol",
+    title: {
+      it: "IOCTA 2026: l’IA allarga la cybercriminalità",
+      en: "IOCTA 2026: AI expands cybercrime",
+    },
+    summary: {
+      it: "Europol pubblica l’Internet Organised Crime Threat Assessment 2026, dedicato a come crittografia, proxy e IA stiano ampliando la cybercriminalità: gli strumenti generativi rendono il social engineering più mirato e più difficile da smascherare.",
+      en: "Europol publishes the Internet Organised Crime Threat Assessment 2026, on how encryption, proxies and AI are expanding cybercrime: generative tools make social engineering more targeted and harder to spot.",
+    },
+    detail: {
+      it: "Il rapporto segnala un uso crescente di automazione e IA per aumentare efficienza e portata delle frodi online, la resilienza dei marketplace del dark web e uno spostamento verso modelli industrializzati, con legami sempre più sfumati tra attori ibridi e criminali comuni.",
+      en: "The report flags growing use of automation and AI to scale the efficiency and reach of online fraud, the resilience of dark-web marketplaces and a shift toward industrialised models, with increasingly blurred ties between hybrid actors and ordinary criminals.",
+    },
+    sourceLabel: {
+      it: "Europol — IOCTA 2026",
+      en: "Europol — IOCTA 2026",
+    },
+    sourceUrl: "https://www.europol.europa.eu/publication-events/main-reports/iocta-2026-evolving-threat-landscape",
+  },
+  {
     id: "cyber-2026-gunra",
     date: "2026-08-11",
     type: "milestone",
@@ -1405,6 +1429,30 @@ export const cyberEvents: TimelineEvent[] = [
     sourceUrl: "https://home.treasury.gov/news/press-releases/sb0624/",
   },
   {
+    id: "cyber-2026-anthropic-misuse",
+    date: "2026-09-10",
+    type: "milestone",
+    lens: "attacchi",
+    actorId: "anthropic",
+    title: {
+      it: "Anthropic: campagne offensive guidate dall’IA",
+      en: "Anthropic: AI-driven offensive campaigns",
+    },
+    summary: {
+      it: "Il rapporto Threat Intelligence di Anthropic documenta l’uso del suo modello in operazioni informatiche offensive: un attore francofono ha preso di mira partiti politici, media e think-tank europei con workflow automatizzati che registrano domini, inviano phishing e sorvegliano i canali di comando.",
+      en: "Anthropic’s Threat Intelligence report documents the use of its model in offensive cyber operations: a French-speaking actor targeted European political parties, media and think-tanks with automated workflows that register domains, send phishing and monitor command channels.",
+    },
+    detail: {
+      it: "Il rapporto descrive «fonderie di exploit» automatizzate, in cui i modelli conducono ricerca di vulnerabilità e sviluppo di exploit in modo agentico e continuativo, e osserva che l’IA alza la base e riduce le risorse necessarie agli operatori offensivi, senza introdurre tecniche nuove.",
+      en: "The report describes automated “exploit foundries”, where models agentically and continuously conduct vulnerability research and exploit development, and notes that AI raises the baseline and lowers the resources offensive operators need, without introducing new techniques.",
+    },
+    sourceLabel: {
+      it: "Anthropic — Threat Intelligence Report (10 set 2026)",
+      en: "Anthropic — Threat Intelligence Report (10 Sep 2026)",
+    },
+    sourceUrl: "https://www.anthropic.com/threat-intelligence-report-september-2026",
+  },
+  {
     id: "cyber-2026-divd-zammad",
     date: "2026-09-21",
     type: "milestone",
@@ -1476,6 +1524,30 @@ export const cyberEvents: TimelineEvent[] = [
     },
     sourceUrl:
       "https://www.cisa.gov/news-events/alerts/2026/10/16/cisa-urges-patching-critical-vulnerability-beyondtrust-remote-support",
+  },
+  {
+    id: "cyber-2026-ic3-election-ai",
+    date: "2026-10-16",
+    type: "milestone",
+    lens: "attacchi",
+    actorId: "fbi",
+    title: {
+      it: "FBI e CISA: phishing e deepfake IA sulle elezioni di medio termine",
+      en: "FBI and CISA: AI phishing and deepfakes on the midterms",
+    },
+    summary: {
+      it: "L’FBI e la CISA pubblicano una Public Service Announcement (I-101626-PSA) che avverte funzionari elettorali e campagne di attacchi di social engineering potenziati dall’IA: phishing e smishing più credibili, media deepfake e app di messaggistica cifrata per rubare credenziali e installare malware.",
+      en: "The FBI and CISA publish a Public Service Announcement (I-101626-PSA) warning election officials and campaigns of AI-enhanced social-engineering attacks: more convincing phishing and smishing, deepfake media and encrypted messaging apps to steal credentials and install malware.",
+    },
+    detail: {
+      it: "L’avviso, diffuso tramite l’IC3 il 16 ottobre 2026, non segnala una compromissione dei sistemi elettorali ma l’evoluzione dei metodi; raccomanda autenticazione a più fattori resistente al phishing, verifica fuori banda delle richieste e segnalazione rapida degli incidenti.",
+      en: "Published through the IC3 on 16 October 2026, the advisory reports no compromise of election systems but the evolution of the methods; it recommends phishing-resistant multi-factor authentication, out-of-band verification of requests and prompt incident reporting.",
+    },
+    sourceLabel: {
+      it: "FBI/IC3 — PSA I-101626-PSA (16 ott 2026)",
+      en: "FBI/IC3 — PSA I-101626-PSA (16 Oct 2026)",
+    },
+    sourceUrl: "https://www.ic3.gov/PSA/2026/PSA261016",
   },
   {
     id: "cyber-2026-safepay",
@@ -1576,6 +1648,54 @@ export const cyberEvents: TimelineEvent[] = [
       "https://i4c.mha.gov.in/theme/resources/advisories/AI-Assisted-Cyber-Attack-on-Banks-NBFCs.pdf",
   },
   {
+    id: "cyber-2026-cert-eu-artex",
+    date: "2026-11-05",
+    type: "milestone",
+    lens: "difese",
+    actorId: "certeu",
+    title: {
+      it: "CERT-EU: ARTEX, il pentest autonomo guidato dai LLM",
+      en: "CERT-EU: ARTEX, the LLM-driven autonomous pentest",
+    },
+    summary: {
+      it: "CERT-EU avverte che ARTEX, piattaforma open source di penetration testing guidata da LLM, è ormai usata su larga scala da attori malevoli: riceve un obiettivo in linguaggio naturale, lo scompone in sotto-obiettivi e dispaccia agenti che eseguono ricognizione e sfruttamento con strumenti reali.",
+      en: "CERT-EU warns that ARTEX, an open-source LLM-driven penetration-testing platform, is now widely used by malicious actors: it takes a natural-language objective, decomposes it into sub-goals and dispatches agents that run real reconnaissance and exploitation tooling.",
+    },
+    detail: {
+      it: "Dopo segnalazioni di abuso l’autore ha reso il repository indisponibile nell’ottobre 2026; le versioni pubbliche sono ora fork indipendenti. ARTEX non include un modello proprio ma si collega a provider LLM esterni, abbassando la barra per intrusioni multi-sistema sostenute.",
+      en: "After reports of abuse the original author made the repository unavailable in October 2026; public versions are now independent forks. ARTEX includes no model of its own but connects to external LLM providers, lowering the bar for sustained multi-system intrusions.",
+    },
+    sourceLabel: {
+      it: "CERT-EU — Blog (5 nov 2026)",
+      en: "CERT-EU — Blog (5 Nov 2026)",
+    },
+    sourceUrl: "https://cert.europa.eu/blog/from-penetration-testing-to-cyber-threat-beware-of-artex",
+  },
+  {
+    id: "cyber-2026-ncsc-agentic",
+    date: "2026-11-24",
+    type: "milestone",
+    lens: "difese",
+    actorId: "ncsc",
+    title: {
+      it: "NCSC: difendersi dagli attacchi agentici",
+      en: "NCSC: defending against agentic attacks",
+    },
+    summary: {
+      it: "Il NCSC britannico segnala un aumento marcato degli attacchi informatici assistiti dall’IA dal settembre 2026 e descrive i «framework offensivi agentici», come ARTEX, con cui un LLM pianifica la sequenza di attacco, usa strumenti di sicurezza reali e decide il passo successivo.",
+      en: "The UK NCSC reports a marked rise in AI-assisted cyber attacks since September 2026 and describes “agentic offensive frameworks”, such as ARTEX, in which an LLM plans the attack sequence, uses real security tools and decides the next step.",
+    },
+    detail: {
+      it: "L’agenzia sottolinea che le vulnerabilità sfruttate non sono nuove: restano igiene di base, patch mancanti e asset esposti, che l’automazione colpisce più in fretta. La difesa prioritaria resta ridurre le opportunità sfruttabili, non un «scudo IA».",
+      en: "The agency stresses that the exploited vulnerabilities are not new: they remain basic hygiene, missing patches and exposed assets, which automation hits faster. The priority defence remains reducing exploitable opportunities, not an “AI shield”.",
+    },
+    sourceLabel: {
+      it: "NCSC UK — Blog (24 nov 2026)",
+      en: "NCSC UK — Blog (24 Nov 2026)",
+    },
+    sourceUrl: "https://www.ncsc.gov.uk/blogs/familiar-weaknesses-exploited-faster-defending-against-agentic-cyber-attacks",
+  },
+  {
     id: "cyber-2026-danfoss-kev",
     date: "2026-11-25",
     type: "milestone",
@@ -1670,5 +1790,29 @@ export const cyberEvents: TimelineEvent[] = [
       en: "CISA KEV — CVE-2026-133469",
     },
     sourceUrl: "https://www.cve.org/CVERecord?id=CVE-2026-133469",
+  },
+  {
+    id: "cyber-2026-cisa-aof",
+    date: "2026-11-30",
+    type: "milestone",
+    lens: "attacchi",
+    actorId: "cisa",
+    title: {
+      it: "CISA: incidenti multipli con framework offensivi agentici",
+      en: "CISA: multiple incidents with agentic offensive frameworks",
+    },
+    summary: {
+      it: "CISA dichiara di aver osservato e gestito numerosi incidenti negli Stati Uniti con framework offensivi agentici (AOF) — ARTEX, Cairn, PentAGI, HexStrike e Cyber Strike AI — che usano agenti basati su LLM per automatizzare le fasi dell’attacco, aumentandone velocità e scala.",
+      en: "CISA says it has observed and responded to numerous incidents in the United States involving agentic offensive frameworks (AOFs) — ARTEX, Cairn, PentAGI, HexStrike and Cyber Strike AI — which use LLM-based agents to automate stages of the attack, raising its speed and scale.",
+    },
+    detail: {
+      it: "Gli incidenti riguardano agenzie federali civili, governi statali e locali e infrastrutture critiche. CISA precisa che gli AOF non cambiano tecniche né vulnerabilità bersaglio: comprimono i tempi e moltiplicano i bersagli, e indica autenticazione resistente al phishing e segmentazione di rete come difese chiave.",
+      en: "The incidents involve federal civilian agencies, state and local governments and critical infrastructure. CISA notes the AOFs change neither the techniques nor the targeted vulnerabilities: they compress timelines and multiply targets, and it points to phishing-resistant authentication and network segmentation as key defences.",
+    },
+    sourceLabel: {
+      it: "CISA — Alert (30 nov 2026)",
+      en: "CISA — Alert (30 Nov 2026)",
+    },
+    sourceUrl: "https://www.cisa.gov/news-events/alerts/2026/11/30/defending-against-malicious-use-agentic-offensive-frameworks",
   },
 ];

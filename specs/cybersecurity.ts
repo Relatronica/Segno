@@ -93,6 +93,7 @@ export const cybersecuritySpec: TimelineSpec = {
     { id: 'europol', name: 'Europol', shortName: 'Europol', color: '#0f766e' },
     { id: 'ncsc', name: 'UK National Cyber Security Centre', shortName: 'NCSC', color: '#334155' },
     { id: 'nca', name: 'UK National Crime Agency', shortName: 'NCA', color: '#475569' },
+    { id: 'certeu', name: 'CERT-EU', shortName: 'CERT-EU', color: '#1e40af' },
     { id: 'doj', name: 'US Department of Justice', shortName: 'DOJ', color: '#7c2d12' },
     { id: 'ofac', name: 'US Treasury — OFAC', shortName: 'OFAC', color: '#0f766e' },
     { id: 'eu', name: 'Unione europea', shortName: 'UE', color: '#3b6fe0' },
@@ -100,6 +101,9 @@ export const cybersecuritySpec: TimelineSpec = {
     { id: 'un', name: 'Nazioni Unite', shortName: 'ONU', color: '#009edb' },
     { id: 'microsoft', name: 'Microsoft', shortName: 'Microsoft', color: '#00a4ef' },
     { id: 'projectzero', name: 'Google Project Zero', shortName: 'Project Zero', color: '#4285f4' },
+    // Chi rende pubblica una campagna offensiva condotta con i suoi stessi
+    // modelli: il laboratorio di frontiera che la divulga nel suo threat report.
+    { id: 'anthropic', name: 'Anthropic', shortName: 'Anthropic', color: '#d97757' },
     // Chi diventa la storia su una falla: l'ente che l'ha divulgata. DIVD è
     // l'istituto olandese che nel 2026 ha reso pubblici i due zero-day Zammad.
     {
