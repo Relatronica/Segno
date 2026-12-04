@@ -352,6 +352,33 @@ export async function seedSpec(
     if (write?.error) throw write.error;
   }
 
+  // Rimuove assi obsoleti (es. corsie o sentiment rimossi dallo spec) per
+  // mantenere il database allineato alla dichiarazione in `specs/`.
+  const { data: existingAxes, error: existingAxesError } = await db()
+    .from('timeline_axes')
+    .select('id, kind, stable_key')
+    .eq('timeline_id', timelineId)
+    .in(
+      'kind',
+      AXIS_KINDS.map(([kind]) => kind),
+    );
+  if (existingAxesError) throw existingAxesError;
+
+  const activeAxisKeys = new Set(axes.map((axis) => `${axis.kind}:${axis.stable_key}`));
+  const staleAxisIds = (
+    (existingAxes as Array<{ id: string; kind: string; stable_key: string }> | null) ?? []
+  )
+    .filter((row) => !activeAxisKeys.has(`${row.kind}:${row.stable_key}`))
+    .map((row) => row.id);
+
+  if (staleAxisIds.length > 0) {
+    const { error: deleteAxesError } = await db()
+      .from('timeline_axes')
+      .delete()
+      .in('id', staleAxisIds);
+    if (deleteAxesError) throw deleteAxesError;
+  }
+
   if (bands.length > 0) {
     const { error } = await db().from('timeline_bands').insert(bands);
     if (error) throw error;

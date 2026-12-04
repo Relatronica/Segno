@@ -99,9 +99,10 @@ async function main() {
   const storedWorkEvents = await listStoredEvents(WORK_AUTOMATION_SLUG);
   let retiredWorkPins = 0;
   for (const stored of storedWorkEvents) {
+    const legacyDraft = stored.event.id.startsWith('work-draft-');
     const legacyId = !currentWorkIds.has(stored.event.id);
     const legacyLens = !stored.event.lens || !currentWorkLenses.has(stored.event.lens);
-    if (!stored.edited && (legacyId || legacyLens)) {
+    if (legacyDraft || (!stored.edited && (legacyId || legacyLens))) {
       if (await deleteEvent(stored.event.id, WORK_AUTOMATION_SLUG)) retiredWorkPins += 1;
     }
   }
