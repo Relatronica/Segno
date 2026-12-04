@@ -1,17 +1,19 @@
 import { theses, thesisReadings, unifiedTheme } from '@/lib/data/trasparenza';
 import { cyberEvents } from '@/lib/data/cyber-history';
 import { dcEvents } from '@/lib/data/dc-history';
-import {
-  workAutomationEvents,
-  workAutomationTechnologyEvents,
-} from '@/lib/data/work-automation-history';
+import { workAutomationEvents } from '@/lib/data/work-automation-history';
 import { warTechEvents } from '@/lib/data/war-tech-history';
 import { aiSpec } from '@/specs/ai';
 import { cybersecuritySpec } from '@/specs/cybersecurity';
 import { datacenterSpec } from '@/specs/datacenter';
 import { workAutomationSpec } from '@/specs/work-automation';
 import { warTechSpec } from '@/specs/war-tech';
-import { deleteEvent, getStoredEvent, seedEvents, type SeedEvent } from '@/lib/db/events';
+import {
+  deleteEvent,
+  listStoredEvents,
+  seedEvents,
+  type SeedEvent,
+} from '@/lib/db/events';
 import { seedSpec } from '@/lib/db/spec';
 import { seedThesisReadings } from '@/lib/db/theses';
 import {
@@ -92,34 +94,22 @@ async function main() {
   const workSpecResult = await seedSpec(workId, workAutomationSpec);
   console.log(`work automation spec · ${workSpecResult.axes} assi · ${workSpecResult.bands} bande`);
 
-  const retiredDraftIds = [
-    'work-draft-1952-numerical-control',
-    'work-draft-1959-business-mainframe',
-    'work-draft-1961-industrial-robot',
-    'work-draft-1967-automated-teller-machine',
-    'work-draft-1969-programmable-logic-controller',
-    'work-draft-1971-network-email',
-    'work-draft-1974-retail-barcode-scanning',
-    'work-draft-1979-electronic-spreadsheet',
-    'work-draft-1991-world-wide-web',
-    'work-draft-2006-cloud-computing',
-  ];
-  let retiredDrafts = 0;
-  for (const id of retiredDraftIds) {
-    const stored = await getStoredEvent(id, WORK_AUTOMATION_SLUG);
-    if (stored?.hidden && !stored.edited && stored.event.sourceUrl === 'https://example.org/') {
-      if (await deleteEvent(id, WORK_AUTOMATION_SLUG)) retiredDrafts += 1;
+  const currentWorkIds = new Set(workAutomationEvents.map((event) => event.id));
+  const currentWorkLenses = new Set(workAutomationSpec.lenses.map((lens) => lens.key));
+  const storedWorkEvents = await listStoredEvents(WORK_AUTOMATION_SLUG);
+  let retiredWorkPins = 0;
+  for (const stored of storedWorkEvents) {
+    const legacyId = !currentWorkIds.has(stored.event.id);
+    const legacyLens = !stored.event.lens || !currentWorkLenses.has(stored.event.lens);
+    if (!stored.edited && (legacyId || legacyLens)) {
+      if (await deleteEvent(stored.event.id, WORK_AUTOMATION_SLUG)) retiredWorkPins += 1;
     }
   }
-  console.log(`work automation retired placeholder drafts · ${retiredDrafts} righe`);
+  console.log(`work automation retired/legacy pins · ${retiredWorkPins} righe`);
 
   const workPins: SeedEvent[] = workAutomationEvents.map((event) => ({ event }));
   const workPinsWritten = await seedEvents(workPins, WORK_AUTOMATION_SLUG);
   console.log(`work automation events · ${workPinsWritten} righe`);
-
-  const technologyEvents: SeedEvent[] = workAutomationTechnologyEvents.map((event) => ({ event }));
-  const technologyEventsWritten = await seedEvents(technologyEvents, WORK_AUTOMATION_SLUG);
-  console.log(`work automation technology map · ${technologyEventsWritten} righe`);
 
   // The fifth timeline: wars and technology.
   const warTechId = await ensureTimeline(WAR_TECH_SLUG, warTechSpec.track.name);

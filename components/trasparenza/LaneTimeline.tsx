@@ -280,14 +280,20 @@ function formatPrice(value: number, locale: 'it' | 'en'): string {
 function lensShape(lens: string): { clipPath?: string; borderRadius?: string } {
   switch (lens) {
     case 'models':
+    case 'robotica':
+    case 'sistemi':
       return { borderRadius: '3px' };
     case 'research':
+    case 'settori':
       return { clipPath: 'polygon(50% 0,100% 50%,50% 100%,0 50%)' };
     case 'business':
+    case 'filiere':
       return { clipPath: 'polygon(50% 0,100% 100%,0 100%)' };
     case 'policy':
+    case 'regole':
       return { borderRadius: '2px' };
     case 'capabilities':
+    case 'ai_lavoro':
       return { clipPath: 'polygon(25% 0%, 75% 0%, 100% 50%, 75% 100%, 25% 100%, 0% 50%)' };
     default:
       return { borderRadius: '9999px' };
@@ -468,6 +474,10 @@ export const LaneTimeline = forwardRef<LaneTimelineHandle, Props>(function LaneT
   const [hoveredPriceDate, setHoveredPriceDate] = useState<string | null>(null);
   const [labelW, setLabelW] = useState(168);
   const [rowH, setRowH] = useState(ROW_H_DESKTOP);
+  const headerRefs = useRef<Map<string, HTMLDivElement>>(new Map());
+  /** Measured height of each open lane's sticky label column, so blurbs and
+      filter pills never spill upward behind the axis legend or into adjacent lanes. */
+  const [headerHeights, setHeaderHeights] = useState<Record<string, number>>({});
   const [enabledDomains, setEnabledDomains] = useState<Set<CapabilityDomain>>(
     () => new Set(ALL_CAPABILITY_DOMAINS),
   );
@@ -544,6 +554,26 @@ export const LaneTimeline = forwardRef<LaneTimelineHandle, Props>(function LaneT
 
   const lineCount = lineCountFor(rowH, lineH, lanePadY);
   const collapsedSet = useMemo(() => new Set(collapsedLenses ?? []), [collapsedLenses]);
+
+  useLayoutEffectSafe(() => {
+    const next: Record<string, number> = {};
+    for (const [lens, node] of headerRefs.current) {
+      if (!collapsedSet.has(lens)) {
+        next[lens] = Math.ceil(node.offsetHeight);
+      }
+    }
+    setHeaderHeights((prev) => {
+      const prevKeys = Object.keys(prev);
+      const nextKeys = Object.keys(next);
+      if (
+        prevKeys.length === nextKeys.length &&
+        nextKeys.every((key) => prev[key] === next[key])
+      ) {
+        return prev;
+      }
+      return next;
+    });
+  }, [labelW, textScale, collapsedSet, locale, spec, enabledDomains, enabledModalities, events.length]);
 
   const layout = useMemo(() => {
     const scale = createTimeScale(events.map((e) => e.date), {
@@ -655,7 +685,11 @@ export const LaneTimeline = forwardRef<LaneTimelineHandle, Props>(function LaneT
           collapsed,
           height: collapsed
             ? COLLAPSED_H
-            : Math.max(baseHeight, markLayout.lines * lineH + lanePadY * 2),
+            : Math.max(
+                baseHeight,
+                markLayout.lines * lineH + lanePadY * 2,
+                headerHeights[lens] ?? 0,
+              ),
           lines: markLayout.lines,
           count: items.length,
           marks: markLayout.marks,
@@ -763,6 +797,7 @@ export const LaneTimeline = forwardRef<LaneTimelineHandle, Props>(function LaneT
     spec,
     lensAxes,
     toneScores,
+    headerHeights,
   ]);
 
   const { scale, lanes, lanesHeight, ticks, volume, moodPoints } = layout;
@@ -1145,11 +1180,11 @@ export const LaneTimeline = forwardRef<LaneTimelineHandle, Props>(function LaneT
               pans with the content horizontally, or the ticks would drift off
               their columns. The corner carries the legend of the lane glyphs. */}
           <div
-            className="sticky top-0 z-40 flex items-end border-b border-border/30 bg-background/95 backdrop-blur-sm"
+            className="sticky top-0 z-40 flex items-end border-b border-border/30 bg-background"
             style={{ width: contentW, height: AXIS_H }}
           >
             <div
-              className="sticky left-0 z-30 flex h-full items-center gap-1.5 border-r border-border/40 bg-background/95 pl-2.5 pr-2 backdrop-blur-sm sm:pl-4"
+              className="sticky left-0 z-30 flex h-full items-center gap-1.5 border-r border-border/40 bg-background pl-2.5 pr-2 sm:pl-4"
               style={{ width: labelW }}
             >
               {spec.lenses.map((axis) => (
@@ -1229,9 +1264,19 @@ export const LaneTimeline = forwardRef<LaneTimelineHandle, Props>(function LaneT
               style={{ height: lane.height, width: contentW }}
             >
               <div
-                className="sticky left-0 z-30 flex h-full flex-col justify-center gap-0.5 border-r border-border/40 bg-background/95 pl-2.5 pr-2 backdrop-blur-sm sm:pl-4"
+                className="sticky left-0 z-30 flex h-full items-center overflow-hidden border-r border-border/40 bg-background/95 pl-2.5 pr-2 backdrop-blur-sm sm:pl-4"
                 style={{ width: labelW }}
               >
+                <div
+                  ref={(node) => {
+                    if (node) headerRefs.current.set(lane.lens, node);
+                    else headerRefs.current.delete(lane.lens);
+                  }}
+                  className={cn(
+                    'flex w-full flex-col justify-center gap-0.5',
+                    !lane.collapsed && 'py-2',
+                  )}
+                >
                 <button
                   type="button"
                   onClick={() => onToggleLensCollapsed?.(lane.lens)}
@@ -1377,6 +1422,7 @@ export const LaneTimeline = forwardRef<LaneTimelineHandle, Props>(function LaneT
                     )}
                   </div>
                 )}
+                </div>
               </div>
 
               <div className="relative h-full" style={{ width: scale.width }}>

@@ -120,8 +120,8 @@ export const warTechSpec: TimelineSpec = {
 
   bands: [{ kind: 'volume' }],
 
-  /** Nella corsia delle aziende conta il soggetto che firma il contratto o cambia policy. */
-  lensMarks: ['aziende'],
+  /** Nelle corsie di sistemi, infrastrutture e aziende conta il soggetto o l'ente. */
+  lensMarks: ['sistemi', 'infrastrutture', 'aziende'],
 
   /** La corsia degli impieghi operativi porta il segno di allerta senza graduare gravità. */
   lensGlyphs: { impiego: 'danger' },

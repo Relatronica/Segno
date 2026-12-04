@@ -162,6 +162,145 @@ const GLYPHS: Record<string, ReactNode> = {
       <path d="M20.1 12.3 17.3 10.6 21.1 9.2z" fill="currentColor" />
     </>
   ),
+  // Git branch: three nodes linked by a curve.
+  github: (
+    <>
+      <circle cx="7.5" cy="6.2" r="2.5" fill="currentColor" />
+      <circle cx="7.5" cy="17.8" r="2.5" fill="currentColor" />
+      <circle cx="16.8" cy="9.2" r="2.5" fill="currentColor" />
+      <path
+        d="M7.5 8.7v6.6M7.5 14.8c4.8 0 9.3-1.4 9.3-3.1"
+        fill="none"
+        stroke="currentColor"
+        strokeWidth="2.6"
+        strokeLinecap="round"
+      />
+    </>
+  ),
+  // Six-ray spark.
+  walmart: (
+    <path
+      d="M12 2.8v4.4M12 16.8v4.4M20 7.4l-3.8 2.2M7.8 14.4 4 16.6M4 7.4l3.8 2.2M16.2 14.4 20 16.6"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="2.8"
+      strokeLinecap="round"
+    />
+  ),
+  // Twin rising arches of the W.
+  waymo: (
+    <path
+      d="M3.2 7.4 7.4 17.6 12 8.6 16.6 17.6 20.8 7.4"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="3"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+    />
+  ),
+  // Geometric quadruped silhouette.
+  bostondynamics: (
+    <path
+      d="M4.5 10.5h13l2.6-3.2M6.2 10.5 4.4 18.5M10.4 10.5l1.8 8M16.5 10.5l2.5 8"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="2.6"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+    />
+  ),
+  // Humanoid stance.
+  figure: (
+    <>
+      <circle cx="12" cy="5.4" r="2.5" fill="currentColor" />
+      <path
+        d="M6.2 11.2 12 9.4l5.8 1.8M12 9.6v6.2l-3.4 4.8M12 15.8l3.4 4.8"
+        fill="none"
+        stroke="currentColor"
+        strokeWidth="2.7"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      />
+    </>
+  ),
+  // Angular delta wing.
+  anduril: <path d="M12 2.4 20.8 20.4 12 15.8 3.2 20.4z" fill="currentColor" />,
+  // Faceted H-crest.
+  helsing: (
+    <path
+      d="M5.5 4.2v15.6M18.5 4.2v15.6M5.5 12l6.5-3.2 6.5 3.2"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="3"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+    />
+  ),
+  // Orb hovering above the prism.
+  palantir: (
+    <>
+      <circle cx="12" cy="8.4" r="4.8" fill="currentColor" />
+      <path
+        d="M4.2 16.2 12 20.6l7.8-4.4"
+        fill="none"
+        stroke="currentColor"
+        strokeWidth="2.8"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      />
+    </>
+  ),
+  // Orbital trajectory arc.
+  spacex: (
+    <path
+      d="M4.5 18.5 14.5 6.5M5.5 6.5 14.2 17.5M12.5 17.5c3.5-5.6 6.2-8.8 8.8-10.2"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="2.6"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+    />
+  ),
+  // Five-sided Pentagon outline.
+  dod: (
+    <path
+      d="M12 2.8 21 9.4 17.6 20H6.4L3 9.4z"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="2.8"
+      strokeLinejoin="round"
+    />
+  ),
+  // Ring of stars, simplified for 16px legibility.
+  eu: (
+    <>
+      <circle cx="12" cy="4.2" r="1.45" fill="currentColor" />
+      <circle cx="17.5" cy="6.5" r="1.45" fill="currentColor" />
+      <circle cx="19.8" cy="12" r="1.45" fill="currentColor" />
+      <circle cx="17.5" cy="17.5" r="1.45" fill="currentColor" />
+      <circle cx="12" cy="19.8" r="1.45" fill="currentColor" />
+      <circle cx="6.5" cy="17.5" r="1.45" fill="currentColor" />
+      <circle cx="4.2" cy="12" r="1.45" fill="currentColor" />
+      <circle cx="6.5" cy="6.5" r="1.45" fill="currentColor" />
+    </>
+  ),
+  // Globe with meridian and equator.
+  un: (
+    <>
+      <circle cx="12" cy="12" r="7.8" fill="none" stroke="currentColor" strokeWidth="2.4" />
+      <ellipse cx="12" cy="12" rx="3.8" ry="7.8" fill="none" stroke="currentColor" strokeWidth="2" />
+      <path d="M4.6 12h14.8" fill="none" stroke="currentColor" strokeWidth="2" />
+    </>
+  ),
+  // Shield cut with the pillar of 1.
+  brave1: (
+    <path
+      fillRule="evenodd"
+      clipRule="evenodd"
+      d="M12 2.4 20.2 5.8v6.2c0 4.6-3.4 8-8.2 9.6-4.8-1.6-8.2-5-8.2-9.6V5.8z M10.6 7.4h2.8v9.2h-2.8z"
+      fill="currentColor"
+    />
+  ),
 };
 
 /** True when an actor ships a hand-drawn mark. The rest fall back to the lane. */

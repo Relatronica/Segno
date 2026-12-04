@@ -68,7 +68,7 @@ const translations = {
       standfirstDatacenter:
         'L’infrastruttura dietro il cloud: capacità, energia, territorio e regole dei data center in Italia.',
       standfirstWork:
-        'Come cambiano lavoro e automazione: tecnologie, annunci delle aziende e dichiarazioni pubbliche.',
+        'Robotica, AI sul lavoro, impatti sui settori e regole sindacali negli Stati Uniti dal 2015 a oggi.',
       standfirstWarTech:
         'Droni, AI militare, reti satellitari, aziende defense-tech e regole sui sistemi autonomi nei conflitti recenti.',
       metodoCta: 'Metodo e come lavoriamo',
@@ -472,7 +472,7 @@ const translations = {
       standfirstDatacenter:
         'The infrastructure behind the cloud: capacity, energy, territory and the rules of data centres in Italy.',
       standfirstWork:
-        'How work and automation change: technologies, company announcements and public statements.',
+        'Robotics, workplace AI, U.S. sector impacts, corporate rollouts and labour rules from 2015 to today.',
       standfirstWarTech:
         'Drones, military AI, satellite networks, defense-tech firms and autonomous-weapon rules in recent conflicts.',
       metodoCta: 'Method and how we work',
