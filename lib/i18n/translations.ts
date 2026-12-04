@@ -52,6 +52,7 @@ const translations = {
       ecosystemCyber: 'Cybersicurezza',
       ecosystemDatacenter: 'Data center Italia',
       ecosystemWork: 'Lavoro e automazione',
+      ecosystemWarTech: 'Guerre e tecnologia',
       catalogEyebrow: 'Catalogo',
       catalogTitle: 'Le timeline di Segno',
       catalogSubtitle:
@@ -68,6 +69,8 @@ const translations = {
         'L’infrastruttura dietro il cloud: capacità, energia, territorio e regole dei data center in Italia.',
       standfirstWork:
         'Come cambiano lavoro e automazione: tecnologie, annunci delle aziende e dichiarazioni pubbliche.',
+      standfirstWarTech:
+        'Droni, AI militare, reti satellitari, aziende defense-tech e regole sui sistemi autonomi nei conflitti recenti.',
       metodoCta: 'Metodo e come lavoriamo',
       methodTitle: 'Come leggere le timeline',
       methodSubtitle:
@@ -453,6 +456,7 @@ const translations = {
       ecosystemCyber: 'Cybersecurity',
       ecosystemDatacenter: 'Data centres in Italy',
       ecosystemWork: 'Work and automation',
+      ecosystemWarTech: 'War and technology',
       catalogEyebrow: 'Catalogue',
       catalogTitle: 'Segno’s timelines',
       catalogSubtitle:
@@ -469,6 +473,8 @@ const translations = {
         'The infrastructure behind the cloud: capacity, energy, territory and the rules of data centres in Italy.',
       standfirstWork:
         'How work and automation change: technologies, company announcements and public statements.',
+      standfirstWarTech:
+        'Drones, military AI, satellite networks, defense-tech firms and autonomous-weapon rules in recent conflicts.',
       metodoCta: 'Method and how we work',
       methodTitle: 'How to read the timelines',
       methodSubtitle:

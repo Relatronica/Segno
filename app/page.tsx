@@ -7,6 +7,7 @@ const timelineParts = [
   { name: 'Cybersicurezza', url: `${SITE_URL}/t/cybersecurity` },
   { name: 'Data center Italia', url: `${SITE_URL}/t/datacenter` },
   { name: 'Lavoro e automazione', url: `${SITE_URL}/t/work-automation` },
+  { name: 'Guerre e tecnologia', url: `${SITE_URL}/t/war-tech` },
 ];
 
 export default function Home() {

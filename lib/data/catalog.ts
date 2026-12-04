@@ -1,8 +1,9 @@
-import { Bot, Server, ShieldCheck, Sparkles, type LucideIcon } from 'lucide-react';
+import { Bot, Radar, Server, ShieldCheck, Sparkles, type LucideIcon } from 'lucide-react';
 import { getHomeSnapshot, unifiedTheme } from '@/lib/data/trasparenza';
 import { cyberEvents } from '@/lib/data/cyber-history';
 import { dcEvents } from '@/lib/data/dc-history';
 import { workAutomationEvents } from '@/lib/data/work-automation-history';
+import { warTechEvents } from '@/lib/data/war-tech-history';
 import { paths } from '@/lib/seo';
 
 const homeSnapshot = getHomeSnapshot();
@@ -23,12 +24,18 @@ export type CatalogEntry = {
   href: string;
   color: string;
   icon: LucideIcon;
-  nameKey: 'ecosystemAI' | 'ecosystemCyber' | 'ecosystemDatacenter' | 'ecosystemWork';
+  nameKey:
+    | 'ecosystemAI'
+    | 'ecosystemCyber'
+    | 'ecosystemDatacenter'
+    | 'ecosystemWork'
+    | 'ecosystemWarTech';
   standfirstKey:
     | 'standfirstAI'
     | 'standfirstCyber'
     | 'standfirstDatacenter'
-    | 'standfirstWork';
+    | 'standfirstWork'
+    | 'standfirstWarTech';
   range: { fromYear: number; toYear: number; count: number };
   flagship: boolean;
 };
@@ -79,6 +86,16 @@ export const catalog: CatalogEntry[] = [
     range: rangeOf(workAutomationEvents),
     flagship: false,
   },
+  {
+    key: 'war-tech',
+    href: '/t/war-tech',
+    color: '#b3382c',
+    icon: Radar,
+    nameKey: 'ecosystemWarTech',
+    standfirstKey: 'standfirstWarTech',
+    range: rangeOf(warTechEvents),
+    flagship: false,
+  },
 ];
 
 export const axisFrom = Math.min(...catalog.map((entry) => entry.range.fromYear));
@@ -90,7 +107,13 @@ export const axisTicks = Array.from({ length: 5 }, (_, index) =>
 export const totalEvents = catalog.reduce((sum, entry) => sum + entry.range.count, 0);
 
 export const latestDate =
-  [...unifiedTheme.events, ...cyberEvents, ...dcEvents, ...workAutomationEvents]
+  [
+    ...unifiedTheme.events,
+    ...cyberEvents,
+    ...dcEvents,
+    ...workAutomationEvents,
+    ...warTechEvents,
+  ]
     .map((event) => event.date)
     .sort()
     .at(-1) ?? `${currentYear}-01-01`;

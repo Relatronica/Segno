@@ -13,6 +13,7 @@ export const TIMELINE_SLUG = 'sentiment';
 export const CYBERSECURITY_SLUG = 'cybersecurity';
 export const DATACENTER_SLUG = 'datacenter';
 export const WORK_AUTOMATION_SLUG = 'work-automation';
+export const WAR_TECH_SLUG = 'war-tech';
 export const TEMPLATE_SLUG = 'sei-lenti';
 export const WORKSPACE_NAME = 'Segno';
 

@@ -5,10 +5,12 @@ import {
   workAutomationEvents,
   workAutomationTechnologyEvents,
 } from '@/lib/data/work-automation-history';
+import { warTechEvents } from '@/lib/data/war-tech-history';
 import { aiSpec } from '@/specs/ai';
 import { cybersecuritySpec } from '@/specs/cybersecurity';
 import { datacenterSpec } from '@/specs/datacenter';
 import { workAutomationSpec } from '@/specs/work-automation';
+import { warTechSpec } from '@/specs/war-tech';
 import { deleteEvent, getStoredEvent, seedEvents, type SeedEvent } from '@/lib/db/events';
 import { seedSpec } from '@/lib/db/spec';
 import { seedThesisReadings } from '@/lib/db/theses';
@@ -18,6 +20,7 @@ import {
   ensureTenant,
   ensureTimeline,
   TIMELINE_SLUG,
+  WAR_TECH_SLUG,
   WORK_AUTOMATION_SLUG,
 } from '@/lib/db/timeline';
 
@@ -117,6 +120,17 @@ async function main() {
   const technologyEvents: SeedEvent[] = workAutomationTechnologyEvents.map((event) => ({ event }));
   const technologyEventsWritten = await seedEvents(technologyEvents, WORK_AUTOMATION_SLUG);
   console.log(`work automation technology map · ${technologyEventsWritten} righe`);
+
+  // The fifth timeline: wars and technology.
+  const warTechId = await ensureTimeline(WAR_TECH_SLUG, warTechSpec.track.name);
+  console.log(`tenant pronto · timeline "${WAR_TECH_SLUG}" = ${warTechId}`);
+
+  const warTechSpecResult = await seedSpec(warTechId, warTechSpec);
+  console.log(`war-tech spec · ${warTechSpecResult.axes} assi · ${warTechSpecResult.bands} bande`);
+
+  const warTechPins: SeedEvent[] = warTechEvents.map((event) => ({ event }));
+  const warTechPinsWritten = await seedEvents(warTechPins, WAR_TECH_SLUG);
+  console.log(`war-tech events · ${warTechPinsWritten} righe`);
 }
 
 main().catch((error) => {

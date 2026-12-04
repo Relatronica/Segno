@@ -4,6 +4,7 @@ import {
   CYBERSECURITY_SLUG,
   DATACENTER_SLUG,
   TIMELINE_SLUG,
+  WAR_TECH_SLUG,
   WORK_AUTOMATION_SLUG,
 } from '@/lib/db/timeline';
 
@@ -160,6 +161,63 @@ export const DISCOVERY_PROFILES: Record<string, DiscoveryProfile> = {
       'reuters.com', 'apnews.com', 'bloomberg.com', 'ft.com', 'wsj.com',
       'nytimes.com', 'theguardian.com', 'bbc.com', 'bbc.co.uk', 'politico.eu',
       'euractiv.com', 'cnbc.com', 'techcrunch.com', 'theverge.com', 'wired.com',
+    ],
+  },
+  [WAR_TECH_SLUG]: {
+    slug: WAR_TECH_SLUG,
+    feeds: [
+      googleNews(
+        '("autonomous weapons" OR "military AI" OR "defense tech" OR "counter-drone") (Pentagon OR DoD OR NATO OR EU)',
+        'War & technology — systems & contracts',
+        'sistemi',
+        'milestone',
+        'war-tech-systems',
+      ),
+      googleNews(
+        '(Anduril OR Palantir OR Helsing OR OpenAI OR Anthropic) (defense OR military OR Pentagon OR contract)',
+        'War & technology — companies & contracts',
+        'aziende',
+        'spending',
+        'war-tech-companies',
+      ),
+      googleNews(
+        '(Starlink OR satellite OR telecom OR blackout) (Ukraine OR Gaza OR war OR military)',
+        'War & technology — infrastructure',
+        'infrastrutture',
+        'milestone',
+        'war-tech-infra',
+      ),
+      googleNews(
+        '("export controls" OR "dual-use" OR BIS OR sanctions) (semiconductors OR drones OR Russia OR defense)',
+        'War & technology — supply chains & export',
+        'filiere',
+        'sanction',
+        'war-tech-supply',
+      ),
+      googleNews(
+        '("lethal autonomous weapons" OR LAWS OR REAIM OR "DoD Directive 3000.09" OR "Readiness 2030")',
+        'War & technology — rules & governance',
+        'regole',
+        'legislative',
+        'war-tech-rules',
+      ),
+    ],
+    laneRules: [
+      { lens: 'regole', type: 'legislative', re: /\b(directive|resolution|law|regulation|treaty|reaim|un|laws|governance|readiness 2030)\b/i },
+      { lens: 'filiere', type: 'sanction', re: /\b(export control|dual-use|sanction|bis|ofac|supply chain|semiconductor|chpl|safe)\b/i },
+      { lens: 'aziende', type: 'spending', re: /\b(contract|funding|series [a-g]|raises|valuation|award|partnership|anduril|palantir|helsing|openai|anthropic|meta|google)\b/i },
+      { lens: 'infrastrutture', type: 'milestone', re: /\b(starlink|satellite|telecom|blackout|grid|power|5g|network|connectivity)\b/i },
+      { lens: 'impiego', type: 'statement', re: /\b(battlefield|strike|targeting|gaza|ukraine|lebanon|red sea|deployment|ohchr|ocha)\b/i },
+      { lens: 'sistemi', type: 'milestone', re: /\b(drone|uav|c-uas|autonomous|ai|electronic warfare|swarm|sensor|replicator|brave1)\b/i },
+    ],
+    topicWords: /\b(defense tech|defence tech|military ai|autonomous weapons|drone|drones|counter-drone|c-uas|starlink|electronic warfare|dual-use|export control|anduril|helsing|palantir|replicator|brave1|reaim)\b/i,
+    allowedHosts: [
+      'defense.gov', 'whs.mil', 'bis.doc.gov', 'bis.gov', 'treasury.gov',
+      'europa.eu', 'eur-lex.europa.eu', 'nato.int', 'diana.nato.int',
+      'un.org', 'ohchr.org', 'ochaopt.org', 'digitallibrary.un.org', 'unoda.org',
+      'brave1.gov.ua', 'exteriores.gob.es', 'chathamhouse.org', 'westpoint.edu',
+      'anduril.com', 'helsing.ai', 'openai.com', 'anthropic.com', 'blog.google', 'about.fb.com',
+      'reuters.com', 'apnews.com', 'breakingdefense.com', 'defensescoop.com', 'techcrunch.com', 'theguardian.com',
     ],
   },
 };
