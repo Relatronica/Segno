@@ -1,33 +1,31 @@
 import { JsonLd } from '@/components/JsonLd';
-import { getHomeSnapshot } from '@/lib/data/trasparenza';
-import { SITE_DESCRIPTION, SITE_NAME, SITE_URL } from '@/lib/seo';
+import { SITE_DESCRIPTION, SITE_TITLE, SITE_URL, paths } from '@/lib/seo';
 import HomeContent from './HomeContent';
 
-export default function Home() {
-  const snapshot = getHomeSnapshot();
+const timelineParts = [
+  { name: 'Intelligenza artificiale', url: `${SITE_URL}${paths.timeline}` },
+  { name: 'Cybersicurezza', url: `${SITE_URL}/t/cybersecurity` },
+  { name: 'Data center Italia', url: `${SITE_URL}/t/datacenter` },
+  { name: 'Lavoro e automazione', url: `${SITE_URL}/t/work-automation` },
+];
 
+export default function Home() {
   return (
     <>
       <JsonLd
         data={{
           '@context': 'https://schema.org',
-          '@type': 'Dataset',
-          name: `${SITE_NAME} — Sistemi complessi, dati storici verificabili`,
+          '@type': 'CollectionPage',
+          name: SITE_TITLE,
           description: SITE_DESCRIPTION,
           url: SITE_URL,
-          creator: {
-            '@type': 'Organization',
-            name: 'Relatronica',
-            url: 'https://relatronica.com',
-          },
-          temporalCoverage: `${snapshot.fromYear}/${snapshot.toYear}`,
-          variableMeasured: [
-            `${snapshot.eventCount} punti in timeline`,
-            `${snapshot.actorCount} aziende`,
-            `${snapshot.sourceCount} fonti citabili`,
-          ],
-          isAccessibleForFree: true,
+          isPartOf: { '@id': `${SITE_URL}/#website` },
           inLanguage: ['it', 'en'],
+          hasPart: timelineParts.map((part) => ({
+            '@type': 'WebPage',
+            name: part.name,
+            url: part.url,
+          })),
         }}
       />
       <HomeContent />

@@ -39,10 +39,10 @@ export default function LabContent({
   const l = t.lab;
 
   return (
-    <div className="relative overflow-hidden">
+    <div className="relative">
       <div
         aria-hidden
-        className="pointer-events-none absolute inset-x-0 top-0 h-[45vh] bg-[radial-gradient(ellipse_at_18%_-10%,color-mix(in_oklch,var(--mark)_12%,transparent),transparent_55%),radial-gradient(ellipse_at_92%_8%,color-mix(in_oklch,var(--ink)_8%,transparent),transparent_45%)]"
+        className="pointer-events-none absolute inset-x-0 top-0 h-[45vh] lg:-mr-[21.5rem] bg-[radial-gradient(ellipse_at_18%_-10%,color-mix(in_oklch,var(--mark)_12%,transparent),transparent_55%),radial-gradient(ellipse_at_92%_8%,color-mix(in_oklch,var(--ink)_8%,transparent),transparent_45%)]"
       />
 
       <section className="relative mx-auto max-w-6xl px-4 pb-12 pt-[calc(var(--nav-clearance)+3rem)] sm:px-6 sm:pt-[calc(var(--nav-clearance)+4rem)] lg:px-8">
@@ -50,14 +50,14 @@ export default function LabContent({
           <motion.p
             custom={0}
             variants={fadeUp}
-            className="font-mono text-xs uppercase tracking-[0.22em] text-mark/80"
+            className="font-mono text-xs uppercase tracking-[0.22em] text-mark"
           >
             {l.eyebrow}
           </motion.p>
           <motion.h1
             custom={1}
             variants={fadeUp}
-            className="mt-4 text-3xl font-bold tracking-tight text-balance sm:text-4xl lg:text-5xl lg:leading-[1.1]"
+            className="mt-4 text-3xl font-medium tracking-tight text-balance sm:text-4xl lg:text-5xl lg:leading-[1.1]"
           >
             {l.title}
           </motion.h1>
@@ -78,18 +78,20 @@ export default function LabContent({
               <li key={entry.slug} className="flex">
                 <Link
                   href={entry.href}
-                  className="group flex w-full flex-col rounded-xl border border-border/60 bg-card p-5 transition-colors hover:border-mark/40 hover:bg-muted/30"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="group flex w-full flex-col rounded-xl bg-card p-5 elev-1 transition-all hover:elev-2"
                 >
                   <span
                     className={cn(
-                      'self-start rounded px-1.5 py-px font-mono text-[10px] font-medium uppercase tracking-wide',
+                      'self-start rounded-full px-2 py-0.5 font-mono text-[10px] font-medium uppercase tracking-wide',
                       entry.flagship ? 'bg-mark-muted text-mark' : 'bg-muted text-muted-foreground',
                     )}
                   >
                     {entry.flagship ? l.flagshipBadge : l.experimentalBadge}
                   </span>
 
-                  <h2 className="mt-3 text-lg font-semibold tracking-tight text-foreground">
+                  <h2 className="mt-3 text-lg font-medium tracking-tight text-foreground">
                     {entry.name[locale]}
                   </h2>
 

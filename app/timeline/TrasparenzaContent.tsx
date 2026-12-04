@@ -35,14 +35,14 @@ import { ZOOM_LEVELS } from '@/lib/trasparenza/scale';
 /** No snapshot, no band: an empty series set keeps the chart from drawing one. */
 const NO_MARKET: MarketSeries[] = [];
 
-/** Offset timeline chrome below the floating header */
-const CHROME_TOP = 'calc(var(--nav-clearance) + 0.5rem)';
+/** Offset timeline chrome from the top edge; the timeline owns the full tab. */
+const CHROME_TOP = '0.5rem';
 
 /** The scale cluster's square buttons and its read-out chips. */
 const SCALE_BTN =
-  'inline-flex h-8 w-8 items-center justify-center gap-0.5 text-muted-foreground/80 transition-colors hover:bg-background/70 hover:text-foreground disabled:pointer-events-none disabled:opacity-35 sm:h-9 sm:w-9';
+  'inline-flex h-8 w-8 items-center justify-center gap-0.5 text-muted-foreground transition-colors hover:bg-accent hover:text-foreground disabled:pointer-events-none disabled:opacity-35 sm:h-9 sm:w-9';
 const SCALE_CHIP =
-  'inline-flex h-8 min-w-6 items-center justify-center px-1 font-mono text-[11px] text-muted-foreground transition-colors hover:bg-background/70 hover:text-foreground disabled:pointer-events-none disabled:opacity-60 sm:h-9 sm:min-w-8';
+  'inline-flex h-8 min-w-6 items-center justify-center px-1 font-mono text-[11px] text-muted-foreground transition-colors hover:bg-accent hover:text-foreground disabled:pointer-events-none disabled:opacity-60 sm:h-9 sm:min-w-8';
 
 /** Order-free comparison, so the URL stays clean while a set is untouched. */
 function sameLensSet(a: string[], b: string[]): boolean {
@@ -747,7 +747,7 @@ export default function TrasparenzaContent({
           <div
             role="tablist"
             aria-label={`${t.trasparenza.filterBy} · ${t.trasparenza.feedTitle}`}
-            className="inline-flex h-9 shrink-0 items-center rounded-md border border-border/50 p-0.5"
+            className="inline-flex h-9 shrink-0 items-center gap-0.5 rounded-full bg-muted p-1"
           >
             {(['filters', 'feed'] as const).map((tab) => (
               <button
@@ -756,9 +756,9 @@ export default function TrasparenzaContent({
                 role="tab"
                 aria-selected={panelTab === tab}
                 onClick={() => setPanelTab(tab)}
-                className={`inline-flex h-full items-center gap-1.5 rounded px-2.5 text-[13px] font-medium transition-colors ${
+                className={`inline-flex h-full items-center gap-1.5 rounded-full px-3 text-[13px] font-medium transition-all ${
                   panelTab === tab
-                    ? 'bg-foreground text-background'
+                    ? 'bg-card text-foreground elev-1'
                     : 'text-muted-foreground hover:text-foreground'
                 }`}
               >
@@ -767,9 +767,7 @@ export default function TrasparenzaContent({
                   <span
                     className={cn(
                       'inline-flex h-4 min-w-4 items-center justify-center rounded-full px-1 font-mono text-[10px] font-semibold',
-                      panelTab === 'filters'
-                        ? 'bg-background/25 text-background'
-                        : 'bg-mark text-background',
+                      'bg-mark text-background',
                     )}
                   >
                     {activeFilterCount}
@@ -784,7 +782,7 @@ export default function TrasparenzaContent({
               <button
                 type="button"
                 onClick={resetFilters}
-                className="inline-flex h-8 items-center gap-1 rounded-md px-1.5 text-[11px] text-muted-foreground transition-colors hover:bg-muted hover:text-foreground"
+                className="inline-flex h-8 items-center gap-1 rounded-full px-2.5 text-[11px] text-muted-foreground transition-colors hover:bg-accent hover:text-foreground"
               >
                 <RotateCcw className="h-3 w-3" />
                 {t.trasparenza.resetFilters}
@@ -794,7 +792,7 @@ export default function TrasparenzaContent({
             <button
               type="button"
               onClick={() => setPanelOpen(false)}
-              className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-md text-muted-foreground transition-colors hover:bg-muted hover:text-foreground"
+              className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-full text-muted-foreground transition-colors hover:bg-accent hover:text-foreground"
               aria-label={t.trasparenza.close}
             >
               <X className="h-4 w-4" />
@@ -820,14 +818,14 @@ export default function TrasparenzaContent({
               }}
               placeholder={t.trasparenza.searchPlaceholder}
               aria-label={t.trasparenza.searchLabel}
-              className="h-9 w-full rounded-md border border-border/50 bg-background pl-8 pr-8 text-[13px] text-foreground outline-none transition-colors placeholder:text-faint-foreground focus:border-foreground/25 [&::-webkit-search-cancel-button]:appearance-none"
+              className="h-9 w-full rounded-lg border border-border/50 bg-background pl-8 pr-8 text-[13px] text-foreground outline-none transition-colors placeholder:text-faint-foreground focus:border-primary [&::-webkit-search-cancel-button]:appearance-none"
             />
             {query && (
               <button
                 type="button"
                 onClick={() => setQuery('')}
                 aria-label={t.trasparenza.searchClear}
-                className="absolute right-2 top-1/2 inline-flex h-5 w-5 -translate-y-1/2 items-center justify-center rounded text-muted-foreground transition-colors hover:bg-muted hover:text-foreground"
+                className="absolute right-2 top-1/2 inline-flex h-5 w-5 -translate-y-1/2 items-center justify-center rounded-full text-muted-foreground transition-colors hover:bg-accent hover:text-foreground"
               >
                 <X className="h-3.5 w-3.5" />
               </button>
@@ -898,7 +896,7 @@ export default function TrasparenzaContent({
     <div className="fixed inset-0 flex overflow-hidden bg-background">
       <div
         aria-hidden
-        className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_12%_0%,oklch(0.48_0.17_25/_0.07),transparent_48%),radial-gradient(ellipse_at_88%_15%,oklch(0.32_0.04_255/_0.05),transparent_42%)]"
+        className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_12%_0%,color-mix(in_oklch,var(--primary)_8%,transparent),transparent_48%),radial-gradient(ellipse_at_88%_15%,color-mix(in_oklch,var(--primary)_4%,transparent),transparent_42%)]"
       />
 
       <section id="timeline" className="relative min-h-0 min-w-0 flex-1">
@@ -942,12 +940,12 @@ export default function TrasparenzaContent({
             <div className="pointer-events-auto ml-auto flex items-center gap-1">
               {/* Type stepper: − / A (click to reset) / +. Scoped to the chart,
                   so the lanes re-lay themselves out while the page keeps its size. */}
-              <div className="mr-1 flex items-center rounded-md border border-border/50 bg-background/80">
+              <div className="mr-1 flex items-center overflow-hidden rounded-full border border-border/50 bg-card elev-1">
                 <button
                   type="button"
                   onClick={() => setTextIndex((i) => Math.max(0, i - 1))}
                   disabled={textIndex <= 0}
-                  className={`${SCALE_BTN} rounded-l-md`}
+                  className={SCALE_BTN}
                   aria-label={t.trasparenza.textSmaller}
                   title={t.trasparenza.textSmaller}
                 >
@@ -968,7 +966,7 @@ export default function TrasparenzaContent({
                   type="button"
                   onClick={() => setTextIndex((i) => Math.min(TEXT_LEVELS.length - 1, i + 1))}
                   disabled={textIndex >= TEXT_LEVELS.length - 1}
-                  className={`${SCALE_BTN} rounded-r-md`}
+                  className={SCALE_BTN}
                   aria-label={t.trasparenza.textLarger}
                   title={t.trasparenza.textLarger}
                 >
@@ -979,12 +977,12 @@ export default function TrasparenzaContent({
 
               {/* Density stepper: − / level (click to reset) / +. The chart does
                   the anchoring, so these only ask it to move one step. */}
-              <div className="mr-1 flex items-center rounded-md border border-border/50 bg-background/80">
+              <div className="mr-1 flex items-center overflow-hidden rounded-full border border-border/50 bg-card elev-1">
                 <button
                   type="button"
                   onClick={() => timelineRef.current?.zoomOut()}
                   disabled={zoom <= ZOOM_LEVELS[0]}
-                  className={`${SCALE_BTN} rounded-l-md`}
+                  className={SCALE_BTN}
                   aria-label={t.trasparenza.zoomOut}
                   title={t.trasparenza.zoomOut}
                 >
@@ -1004,7 +1002,7 @@ export default function TrasparenzaContent({
                   type="button"
                   onClick={() => timelineRef.current?.zoomIn()}
                   disabled={zoom >= ZOOM_LEVELS[ZOOM_LEVELS.length - 1]}
-                  className={`${SCALE_BTN} rounded-r-md`}
+                  className={SCALE_BTN}
                   aria-label={t.trasparenza.zoomIn}
                   title={t.trasparenza.zoomIn}
                 >
@@ -1015,7 +1013,7 @@ export default function TrasparenzaContent({
               <button
                 type="button"
                 onClick={openSearch}
-                className="relative inline-flex h-9 w-9 items-center justify-center rounded-md text-muted-foreground/80 transition-colors hover:bg-background/70 hover:text-foreground"
+                className="relative inline-flex h-9 w-9 items-center justify-center rounded-full text-muted-foreground transition-colors hover:bg-accent hover:text-foreground"
                 aria-label={t.trasparenza.searchLabel}
                 title={t.trasparenza.searchHint}
               >
@@ -1035,7 +1033,7 @@ export default function TrasparenzaContent({
                   setScrubId(null);
                   setPresentFocusToken((n) => n + 1);
                 }}
-                className="inline-flex h-9 w-9 items-center justify-center rounded-md text-muted-foreground/80 transition-colors hover:bg-background/70 hover:text-foreground"
+                className="inline-flex h-9 w-9 items-center justify-center rounded-full text-muted-foreground transition-colors hover:bg-accent hover:text-foreground"
                 aria-label={t.trasparenza.jumpToToday}
                 title={t.trasparenza.jumpToToday}
               >
@@ -1046,10 +1044,10 @@ export default function TrasparenzaContent({
                 type="button"
                 onClick={() => setPanelOpen((o) => !o)}
                 className={cn(
-                  'inline-flex h-9 items-center gap-2 rounded-md border px-2.5 text-[13px] font-medium transition-colors',
+                  'inline-flex h-9 items-center gap-2 rounded-full border px-3 text-[13px] font-medium transition-all',
                   panelOpen
-                    ? 'border-foreground/20 bg-foreground text-background'
-                    : 'border-border/50 bg-background/80 text-muted-foreground hover:bg-background hover:text-foreground',
+                    ? 'border-transparent bg-primary text-primary-foreground elev-1'
+                    : 'border-border/50 bg-card text-muted-foreground elev-1 hover:text-foreground',
                 )}
                 aria-expanded={panelOpen}
                 aria-label={`${t.trasparenza.filterBy} · ${t.trasparenza.feedTitle}`}
@@ -1063,7 +1061,9 @@ export default function TrasparenzaContent({
                   <span
                     className={cn(
                       'inline-flex h-4 min-w-4 items-center justify-center rounded-full px-1 font-mono text-[10px] font-semibold',
-                      panelOpen ? 'bg-background/25 text-background' : 'bg-mark text-background',
+                      panelOpen
+                        ? 'bg-primary-foreground/20 text-primary-foreground'
+                        : 'bg-mark text-background',
                     )}
                   >
                     {activeFilterCount}
@@ -1081,7 +1081,7 @@ export default function TrasparenzaContent({
         {panelOpen && (
           <motion.aside
             key="desktop-panel"
-            className="relative z-20 hidden h-full shrink-0 overflow-hidden border-l border-border/50 bg-background/95 pt-[var(--nav-clearance)] backdrop-blur-xl lg:flex"
+            className="relative z-20 hidden h-full shrink-0 overflow-hidden border-l border-border/50 bg-background/95 backdrop-blur-xl lg:flex"
             initial={{ width: 0, opacity: 0.6 }}
             animate={{ width: 380, opacity: 1 }}
             exit={{ width: 0, opacity: 0.6 }}
@@ -1098,7 +1098,7 @@ export default function TrasparenzaContent({
         {panelOpen && (
           <motion.div
             key="mobile-panel"
-            className="absolute inset-x-0 bottom-0 top-[var(--nav-clearance)] z-40 flex flex-col bg-background lg:hidden"
+            className="absolute inset-x-0 bottom-0 top-0 z-40 flex flex-col bg-background lg:hidden"
             initial={{ x: '100%' }}
             animate={{ x: 0 }}
             exit={{ x: '100%' }}

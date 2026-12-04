@@ -3,7 +3,7 @@
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { useT } from '@/lib/i18n/useT';
-import { CODE_LICENSE, CONTENT_LICENSE, SOURCE_URL } from '@/lib/seo';
+import { CODE_LICENSE, CONTENT_LICENSE, SOURCE_URL, paths } from '@/lib/seo';
 
 const DONATE_URL = 'https://buymeacoffee.com/relatronica';
 
@@ -25,16 +25,16 @@ export function Footer() {
   }
 
   return (
-    <footer className="border-t border-border/50 bg-muted/30">
-      <div className="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8">
+    <footer className="border-t border-border/60 bg-muted/40 lg:pr-[21.5rem]">
+      <div className="mx-auto max-w-6xl px-4 py-14 sm:px-6 lg:px-8">
         <div className="grid gap-8 sm:grid-cols-3">
           <div>
-            <h3 className="text-lg font-bold">Segno</h3>
+            <h3 className="text-lg font-medium">Segno</h3>
             <p className="mt-2 max-w-sm text-sm text-muted-foreground">{t.footer.description}</p>
           </div>
 
           <div>
-            <h4 className="text-sm font-semibold">{t.footer.navigation}</h4>
+            <h4 className="text-sm font-medium">{t.footer.navigation}</h4>
             <ul className="mt-3 space-y-2">
               <li>
                 <Link
@@ -46,41 +46,25 @@ export function Footer() {
               </li>
               <li>
                 <Link
-                  href="/lab"
+                  href={paths.metodo}
                   className="text-sm text-muted-foreground transition-colors hover:text-foreground"
                 >
-                  {t.nav.timeline}
+                  {t.nav.metodo}
                 </Link>
               </li>
               <li>
                 <Link
-                  href="/#metodo"
-                  className="text-sm text-muted-foreground transition-colors hover:text-foreground"
-                >
-                  {t.home.methodTitle}
-                </Link>
-              </li>
-              <li>
-                <Link
-                  href="/chi-siamo"
+                  href={paths.chiSiamo}
                   className="text-sm text-muted-foreground transition-colors hover:text-foreground"
                 >
                   {t.nav.chiSiamo}
-                </Link>
-              </li>
-              <li>
-                <Link
-                  href="/lab"
-                  className="text-sm text-muted-foreground transition-colors hover:text-foreground"
-                >
-                  {t.nav.lab}
                 </Link>
               </li>
             </ul>
           </div>
 
           <div>
-            <h4 className="text-sm font-semibold">{t.footer.contact}</h4>
+            <h4 className="text-sm font-medium">{t.footer.contact}</h4>
             <ul className="mt-3 space-y-2">
               <li>
                 <Link

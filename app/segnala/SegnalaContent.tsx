@@ -17,10 +17,10 @@ export default function SegnalaContent() {
   const t = useT();
 
   return (
-    <div className="relative overflow-hidden">
+    <div className="relative">
       <div
         aria-hidden
-        className="pointer-events-none absolute inset-x-0 top-0 h-[50vh] bg-[radial-gradient(ellipse_at_12%_0%,color-mix(in_oklch,var(--mark)_8%,transparent),transparent_50%)]"
+        className="pointer-events-none absolute inset-x-0 top-0 h-[50vh] lg:-mr-[21.5rem] bg-[radial-gradient(ellipse_at_12%_0%,color-mix(in_oklch,var(--mark)_8%,transparent),transparent_50%)]"
       />
 
       <section className="relative mx-auto max-w-2xl px-4 pb-16 pt-[calc(var(--nav-clearance)+2.5rem)] sm:px-6 sm:pb-24 sm:pt-[calc(var(--nav-clearance)+3.5rem)] lg:px-8">
@@ -28,14 +28,14 @@ export default function SegnalaContent() {
           <motion.p
             custom={0}
             variants={fadeUp}
-            className="font-mono text-xs uppercase tracking-[0.22em] text-mark/80"
+            className="font-mono text-xs uppercase tracking-[0.22em] text-mark"
           >
             Segno
           </motion.p>
           <motion.h1
             custom={1}
             variants={fadeUp}
-            className="mt-4 text-3xl font-bold tracking-tight sm:text-4xl"
+            className="mt-4 text-3xl font-medium tracking-tight sm:text-4xl"
           >
             {t.segnala.title}
           </motion.h1>

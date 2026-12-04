@@ -1,10 +1,10 @@
 import type { Metadata } from "next";
-import { Source_Sans_3, Source_Serif_4, IBM_Plex_Mono } from "next/font/google";
+import { Roboto, Roboto_Mono } from "next/font/google";
 import { ThemeProvider } from "next-themes";
 import "./globals.css";
 import { FaviconHandler } from "@/components/FaviconHandler";
 import { DocumentLang } from "@/components/DocumentLang";
-import { Navbar } from "@/components/layout/Navbar";
+import { SideRail } from "@/components/layout/SideRail";
 import { Footer } from "@/components/layout/Footer";
 import { JsonLd } from "@/components/JsonLd";
 import {
@@ -15,20 +15,16 @@ import {
   SITE_KEYWORDS,
 } from "@/lib/seo";
 
-const sourceSans = Source_Sans_3({
-  variable: "--font-source-sans",
+const roboto = Roboto({
+  variable: "--font-roboto",
   subsets: ["latin"],
+  weight: ["400", "500", "700"],
 });
 
-const sourceSerif = Source_Serif_4({
-  variable: "--font-source-serif",
+const robotoMono = Roboto_Mono({
+  variable: "--font-roboto-mono",
   subsets: ["latin"],
-});
-
-const plexMono = IBM_Plex_Mono({
-  variable: "--font-plex-mono",
   weight: ["400", "500", "600"],
-  subsets: ["latin"],
 });
 
 export const metadata: Metadata = {
@@ -105,15 +101,22 @@ export default function RootLayout({
           }}
         />
       </head>
-      <body className={`${sourceSans.variable} ${sourceSerif.variable} ${plexMono.variable} antialiased`}>
+      <body className={`${roboto.variable} ${robotoMono.variable} antialiased`}>
         <ThemeProvider attribute="class" defaultTheme="system" enableSystem disableTransitionOnChange>
           <FaviconHandler />
           <DocumentLang />
           <div className="flex min-h-dvh flex-col">
-            <Navbar />
-            <main className="flex min-h-0 flex-1 flex-col">
-              {children}
-            </main>
+            <div className="flex min-h-0 flex-1">
+              {/* The rail is pinned to the viewport on desktop, so it takes no
+                  flow space. `main` reserves its footprint (rail margin + width
+                  + gap) to keep the content out from under the floating panel,
+                  and clips any horizontal spill from the page backgrounds that
+                  now bleed all the way to the screen edge, behind the rail. */}
+              <main className="flex min-h-0 min-w-0 flex-1 flex-col overflow-x-clip lg:pr-[21.5rem]">
+                {children}
+              </main>
+              <SideRail />
+            </div>
             <Footer />
           </div>
         </ThemeProvider>

@@ -1130,7 +1130,7 @@ export const LaneTimeline = forwardRef<LaneTimelineHandle, Props>(function LaneT
     /* Padding clears the floating chrome: the search row, then the axis.
        Everything else the axis needs lives in the sidebar, not above it. */
     <div
-      className="relative h-full w-full pt-[calc(var(--nav-clearance)+4.5rem)]"
+      className="relative h-full w-full pt-[4.5rem]"
       /* One multiplier for every size in the chart, read by the tl-fs-* utilities. */
       style={{ '--tl-text': textScale } as React.CSSProperties}
     >

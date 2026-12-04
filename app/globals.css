@@ -6,9 +6,11 @@
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-source-sans);
-  --font-serif: var(--font-source-serif);
-  --font-mono: var(--font-plex-mono);
+  --font-sans: var(--font-roboto);
+  /* Material has no serif: display type is Roboto too, kept under the old
+     name so existing `font-serif` usages render sans without a rewrite. */
+  --font-serif: var(--font-roboto);
+  --font-mono: var(--font-roboto-mono);
   --color-chart-5: var(--chart-5);
   --color-chart-4: var(--chart-4);
   --color-chart-3: var(--chart-3);
@@ -35,88 +37,95 @@
   --color-mark-foreground: var(--mark-foreground);
   --color-mark-muted: var(--mark-muted);
   --color-ink: var(--ink);
-  --radius-sm: calc(var(--radius) - 4px);
-  --radius-md: calc(var(--radius) - 2px);
-  --radius-lg: var(--radius);
-  --radius-xl: calc(var(--radius) + 4px);
+  /* Material 3 shape scale (8 / 12 / 16). Cards read at 16, fields at 12. */
+  --radius-sm: 0.5rem;
+  --radius-md: 0.75rem;
+  --radius-lg: 1rem;
+  --radius-xl: 1rem;
 }
 
 :root {
-  /* Full-width header footprint (bar + bottom rule) */
-  --nav-bar-h: 3.5rem;
-  --nav-clearance: calc(var(--nav-bar-h) + 1px);
+  /* There is no fixed top bar anymore: the rail carries the brand and its own
+     toggle. Kept at zero so the page headers that subtract the old bar keep
+     working without a second edit. */
+  --nav-clearance: 0rem;
 
-  /* Tighter, dossier-like corners */
-  --radius: 0.4rem;
+  /* Material 3 elevation shadows (levels 1–3, the useful range for web) */
+  --elev-1: 0 1px 2px 0 rgb(0 0 0 / 0.3), 0 1px 3px 1px rgb(0 0 0 / 0.15);
+  --elev-2: 0 1px 2px 0 rgb(0 0 0 / 0.3), 0 2px 6px 2px rgb(0 0 0 / 0.15);
+  --elev-3: 0 1px 3px 0 rgb(0 0 0 / 0.3), 0 4px 8px 3px rgb(0 0 0 / 0.15);
 
-  /* Cool paper / ink — investigative, not SaaS pastel */
-  --background: oklch(0.972 0.006 250);
-  --foreground: oklch(0.18 0.02 255);
-  --card: oklch(0.99 0.003 250);
-  --card-foreground: oklch(0.18 0.02 255);
-  --popover: oklch(0.99 0.003 250);
-  --popover-foreground: oklch(0.18 0.02 255);
-  --primary: oklch(0.2 0.025 255);
-  --primary-foreground: oklch(0.97 0.005 250);
-  --secondary: oklch(0.94 0.01 250);
-  --secondary-foreground: oklch(0.22 0.025 255);
-  --muted: oklch(0.945 0.01 250);
-  --muted-foreground: oklch(0.45 0.02 255);
-  /* Third text tier. Solid by design: an alpha blend of --muted-foreground fell
-     to 2.8:1 in light mode, under every WCAG floor. 5.07:1 on --background. */
-  --faint-foreground: oklch(0.52 0.02 253);
-  --accent: oklch(0.94 0.012 250);
-  --accent-foreground: oklch(0.2 0.025 255);
-  --destructive: oklch(0.5 0.2 25);
-  --border: oklch(0.88 0.012 250);
-  --input: oklch(0.88 0.012 250);
-  --ring: oklch(0.45 0.14 25);
+  /* Material 3 baseline — light scheme */
+  --background: #fef7ff; /* surface */
+  --foreground: #1d1b20; /* on-surface */
+  --card: #f7f2fa; /* surface-container-low */
+  --card-foreground: #1d1b20;
+  --popover: #f3edf7; /* surface-container */
+  --popover-foreground: #1d1b20;
+  --primary: #6750a4;
+  --primary-foreground: #ffffff;
+  --secondary: #e8def8; /* secondary-container */
+  --secondary-foreground: #1d192b; /* on-secondary-container */
+  --muted: #f3edf7; /* surface-container */
+  --muted-foreground: #49454f; /* on-surface-variant */
+  --faint-foreground: #79747e; /* outline */
+  --accent: #ece6f0; /* surface-container-high */
+  --accent-foreground: #1d1b20;
+  --destructive: #b3261e; /* error */
+  --border: #cac4d0; /* outline-variant */
+  --input: #79747e; /* outline */
+  --ring: #6750a4;
 
-  /* Segno mark — sharp signal, used sparingly */
-  --mark: oklch(0.48 0.17 25);
-  --mark-foreground: oklch(0.98 0.01 90);
-  --mark-muted: oklch(0.48 0.17 25 / 0.1);
-  --ink: oklch(0.32 0.04 255);
+  /* Segno mark — now the Material primary */
+  --mark: #6750a4;
+  --mark-foreground: #ffffff;
+  --mark-muted: rgb(103 80 164 / 0.12);
+  --ink: #49454f;
 
-  --chart-1: oklch(0.48 0.17 25);
-  --chart-2: oklch(0.4 0.06 255);
-  --chart-3: oklch(0.55 0.12 70);
-  --chart-4: oklch(0.5 0.08 200);
-  --chart-5: oklch(0.45 0.1 140);
+  --chart-1: #6750a4;
+  --chart-2: #7d5260;
+  --chart-3: #625b71;
+  --chart-4: #006874;
+  --chart-5: #3f6831;
 }
 
 .dark {
-  --background: oklch(0.14 0.015 255);
-  --foreground: oklch(0.94 0.008 250);
-  --card: oklch(0.18 0.018 255);
-  --card-foreground: oklch(0.94 0.008 250);
-  --popover: oklch(0.18 0.018 255);
-  --popover-foreground: oklch(0.94 0.008 250);
-  --primary: oklch(0.92 0.01 250);
-  --primary-foreground: oklch(0.16 0.02 255);
-  --secondary: oklch(0.22 0.02 255);
-  --secondary-foreground: oklch(0.94 0.008 250);
-  --muted: oklch(0.22 0.02 255);
-  --muted-foreground: oklch(0.68 0.02 250);
-  /* 5.48:1 on --background. */
-  --faint-foreground: oklch(0.62 0.02 250);
-  --accent: oklch(0.24 0.025 255);
-  --accent-foreground: oklch(0.94 0.008 250);
-  --destructive: oklch(0.65 0.18 25);
-  --border: oklch(0.28 0.02 255);
-  --input: oklch(0.3 0.02 255);
-  --ring: oklch(0.62 0.14 25);
+  /* Deeper shadows read better on dark surfaces */
+  --elev-1: 0 1px 3px 0 rgb(0 0 0 / 0.5), 0 1px 2px 0 rgb(0 0 0 / 0.4);
+  --elev-2: 0 1px 3px 0 rgb(0 0 0 / 0.5), 0 3px 8px 2px rgb(0 0 0 / 0.4);
+  --elev-3: 0 2px 4px 0 rgb(0 0 0 / 0.5), 0 6px 12px 3px rgb(0 0 0 / 0.4);
 
-  --mark: oklch(0.68 0.16 25);
-  --mark-foreground: oklch(0.14 0.02 255);
-  --mark-muted: oklch(0.68 0.16 25 / 0.14);
-  --ink: oklch(0.78 0.03 250);
+  /* Material 3 baseline — dark scheme */
+  --background: #141218;
+  --foreground: #e6e0e9;
+  --card: #1d1b20;
+  --card-foreground: #e6e0e9;
+  --popover: #211f26;
+  --popover-foreground: #e6e0e9;
+  --primary: #d0bcff;
+  --primary-foreground: #381e72;
+  --secondary: #4a4458;
+  --secondary-foreground: #e8def8;
+  --muted: #211f26;
+  --muted-foreground: #cac4d0;
+  --faint-foreground: #938f99;
+  --accent: #2b2930;
+  --accent-foreground: #e6e0e9;
+  --destructive: #f2b8b5;
+  --border: #49454f;
+  --input: #938f99;
+  --ring: #d0bcff;
 
-  --chart-1: oklch(0.68 0.16 25);
-  --chart-2: oklch(0.7 0.06 255);
-  --chart-3: oklch(0.72 0.12 70);
-  --chart-4: oklch(0.65 0.08 200);
-  --chart-5: oklch(0.62 0.1 140);
+  --mark: #d0bcff;
+  --mark-foreground: #381e72;
+  --mark-muted: rgb(208 188 255 / 0.16);
+  --ink: #cac4d0;
+
+  --chart-1: #d0bcff;
+  --chart-2: #efb8c8;
+  --chart-3: #ccc2dc;
+  --chart-4: #4fd8eb;
+  --chart-5: #b7f397;
 }
 
 @layer base {
@@ -126,11 +135,23 @@
   body {
     @apply bg-background font-sans text-foreground antialiased;
   }
+  /* Material display/headline roles: sans, medium weight. */
   h1,
   h2,
   h3 {
-    @apply font-serif tracking-tight;
+    @apply font-sans font-medium tracking-tight;
   }
+}
+
+/** Material 3 elevation levels. */
+@utility elev-1 {
+  box-shadow: var(--elev-1);
+}
+@utility elev-2 {
+  box-shadow: var(--elev-2);
+}
+@utility elev-3 {
+  box-shadow: var(--elev-3);
 }
 
 /**

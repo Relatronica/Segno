@@ -5,6 +5,7 @@ const translations = {
     nav: {
       home: 'Home',
       timeline: 'Timeline',
+      metodo: 'Metodo',
       lab: 'Lab',
       chiSiamo: 'Chi siamo',
       segnala: 'Segnala',
@@ -15,8 +16,8 @@ const translations = {
     hero: {
       title: 'Leggere i sistemi complessi, un fatto verificabile alla volta.',
       subtitle:
-        'Segno sta costruendo un’infrastruttura aperta per leggere come tecnologie, istituzioni, mercati e politiche cambiano nel tempo. Timeline, lenti esplicite e fonti verificabili aiutano a vedere connessioni e trasformazioni, senza scambiare la vicinanza tra eventi per prova di causalità.',
-      cta: 'Esplora le timeline',
+        'Segno costruisce timeline aperte su sistemi complessi: intelligenza artificiale, cybersicurezza, data center, lavoro e automazione. Ogni dominio ha lenti di lettura esplicite e fonti verificabili, tutte su un asse temporale comune.',
+      cta: 'Esplora il catalogo',
       statsEvents: 'Fatti documentati',
       statsSources: 'Fonti citabili',
       volumeCaption: 'Punti in timeline, per anno e per lente',
@@ -47,16 +48,34 @@ const translations = {
       ecosystemsTitle: 'Le timeline attive',
       ecosystemsSubtitle:
         'IA, cybersicurezza e data center hanno lenti e fonti dedicate. La struttura comune aiuta a leggere ciascun sistema nel suo contesto.',
-      ecosystemAI: 'Evoluzione dell’IA',
+      ecosystemAI: 'Intelligenza artificiale',
       ecosystemCyber: 'Cybersicurezza',
       ecosystemDatacenter: 'Data center Italia',
+      ecosystemWork: 'Lavoro e automazione',
+      catalogEyebrow: 'Catalogo',
+      catalogTitle: 'Le timeline di Segno',
+      catalogSubtitle:
+        'Stesso motore, sistemi diversi. Ogni timeline è un dominio con lenti e fonti proprie: aprine una per esplorarla nel tempo.',
+      cardOpen: 'Apri la timeline',
+      cardEvents: '{count} eventi',
+      cardRange: '{from}–{to}',
+      domainsLabel: '{count} domini',
+      standfirstAI:
+        'Come evolve l’IA: modelli, capacità, ricerca, mercato, cultura e politica su un solo asse.',
+      standfirstCyber:
+        'Attacchi, difese e regole della cybersicurezza, dalle vulnerabilità storiche alle norme europee.',
+      standfirstDatacenter:
+        'L’infrastruttura dietro il cloud: capacità, energia, territorio e regole dei data center in Italia.',
+      standfirstWork:
+        'Come cambiano lavoro e automazione: tecnologie, annunci delle aziende e dichiarazioni pubbliche.',
+      metodoCta: 'Metodo e come lavoriamo',
       methodTitle: 'Come leggere le timeline',
       methodSubtitle:
         'Le fonti rendono i fatti controllabili; le lenti esplicitano il punto di vista. Le connessioni suggeriscono domande, non dimostrano da sole rapporti di causa.',
       aboutLink: 'Chi siamo e come lavoriamo',
-      indexTitle: 'Sei lenti per leggere l’evoluzione dell’IA',
+      indexTitle: 'Un esempio: le lenti della timeline IA',
       indexSubtitle:
-        'Ogni lente mette a fuoco una dimensione diversa. Insieme aiutano a orientarsi tra cambiamenti tecnologici, economici, culturali e politici.',
+        'Ogni dominio ha le sue lenti. Qui, come esempio, quelle dell’intelligenza artificiale: dimensioni diverse dello stesso sistema, da leggere insieme.',
       indexEntries: '{count} inserimenti',
       citeTitle: 'Riutilizzare e citare i dati',
       citeSubtitle:
@@ -66,6 +85,20 @@ const translations = {
       contactText:
         'Segnala un errore, proponi una fonte o un dominio da esplorare. Un’infrastruttura aperta cresce anche grazie a chi la mette alla prova e riusa i dati.',
       shareLabel: 'Condividi',
+    },
+    rail: {
+      open: 'Apri il pannello',
+      close: 'Chiudi il pannello',
+      tagline: 'Timeline aperte sui sistemi complessi, con fonti verificabili.',
+      statsTitle: 'Panoramica',
+      legendTitle: 'Legenda dei domini',
+      guideTitle: 'Come leggere',
+      citeTitle: 'Citare i dati',
+      settingsTitle: 'Impostazioni',
+      tabGuide: 'Guida',
+      tabShare: 'Condividi',
+      domainsLabel: 'domini',
+      yearsLabel: 'anni',
     },
     trasparenza: {
       filterBy: 'Filtri',
@@ -291,6 +324,12 @@ const translations = {
       open: 'Apri la timeline',
       empty: 'Elenco non disponibile. Riprova più tardi.',
     },
+    metodo: {
+      eyebrow: 'Metodo',
+      title: 'Come leggiamo i sistemi complessi',
+      subtitle:
+        'Un metodo comune a tutte le timeline: fatti verificabili, fonti citabili, lenti esplicite e nessun rapporto di causa inventato. Qui i dettagli e i limiti.',
+    },
     contact: {
       name: 'Nome',
       email: 'Email',
@@ -368,6 +407,7 @@ const translations = {
     nav: {
       home: 'Home',
       timeline: 'Timeline',
+      metodo: 'Method',
       lab: 'Lab',
       chiSiamo: 'About',
       segnala: 'Report',
@@ -378,8 +418,8 @@ const translations = {
     hero: {
       title: 'Read complex systems, one verifiable fact at a time.',
       subtitle:
-        'Segno is building an open infrastructure for reading how technologies, institutions, markets and policies change over time. Timelines, explicit lenses and verifiable sources help reveal connections and change without mistaking proximity between events for proof of causation.',
-      cta: 'Explore timelines',
+        'Segno builds open timelines on complex systems: artificial intelligence, cybersecurity, data centres, work and automation. Each domain has explicit reading lenses and verifiable sources, all on a shared time axis.',
+      cta: 'Explore the catalogue',
       statsEvents: 'Documented facts',
       statsSources: 'Citable sources',
       volumeCaption: 'Timeline points, by year and lens',
@@ -409,16 +449,34 @@ const translations = {
       ecosystemsTitle: 'Active timelines',
       ecosystemsSubtitle:
         'AI, cybersecurity and data centres have dedicated lenses and sources. Their shared structure helps read each system in context.',
-      ecosystemAI: 'AI evolution',
+      ecosystemAI: 'Artificial intelligence',
       ecosystemCyber: 'Cybersecurity',
       ecosystemDatacenter: 'Data centres in Italy',
+      ecosystemWork: 'Work and automation',
+      catalogEyebrow: 'Catalogue',
+      catalogTitle: 'Segno’s timelines',
+      catalogSubtitle:
+        'Same engine, different systems. Each timeline is a domain with its own lenses and sources: open one to explore it over time.',
+      cardOpen: 'Open the timeline',
+      cardEvents: '{count} events',
+      cardRange: '{from}–{to}',
+      domainsLabel: '{count} domains',
+      standfirstAI:
+        'How AI evolves: models, capabilities, research, business, culture and policy on a single axis.',
+      standfirstCyber:
+        'Attacks, defences and the rules of cybersecurity, from historic vulnerabilities to EU regulation.',
+      standfirstDatacenter:
+        'The infrastructure behind the cloud: capacity, energy, territory and the rules of data centres in Italy.',
+      standfirstWork:
+        'How work and automation change: technologies, company announcements and public statements.',
+      metodoCta: 'Method and how we work',
       methodTitle: 'How to read the timelines',
       methodSubtitle:
         'Sources make facts checkable; lenses make the point of view explicit. Connections prompt questions, but do not by themselves prove causation.',
       aboutLink: 'About and how we work',
-      indexTitle: 'Six lenses for reading AI’s evolution',
+      indexTitle: 'An example: the AI timeline’s lenses',
       indexSubtitle:
-        'Each lens focuses on a different dimension. Together, they help make sense of technological, economic, cultural and political change.',
+        'Each domain has its own lenses. Here, as an example, the AI ones: different dimensions of the same system, read together.',
       indexEntries: '{count} entries',
       citeTitle: 'Reuse and cite the data',
       citeSubtitle:
@@ -428,6 +486,20 @@ const translations = {
       contactText:
         'Report an error, suggest a source or propose a domain to explore. An open infrastructure also grows through people who test it and reuse its data.',
       shareLabel: 'Share',
+    },
+    rail: {
+      open: 'Open the panel',
+      close: 'Close the panel',
+      tagline: 'Open timelines on complex systems, with verifiable sources.',
+      statsTitle: 'Overview',
+      legendTitle: 'Domain legend',
+      guideTitle: 'How to read',
+      citeTitle: 'Cite the data',
+      settingsTitle: 'Settings',
+      tabGuide: 'Guide',
+      tabShare: 'Share',
+      domainsLabel: 'domains',
+      yearsLabel: 'years',
     },
     trasparenza: {
       filterBy: 'Filters',
@@ -651,6 +723,12 @@ const translations = {
       experimentalBadge: 'Experimental',
       open: 'Open the timeline',
       empty: 'The list is unavailable. Please try again later.',
+    },
+    metodo: {
+      eyebrow: 'Method',
+      title: 'How we read complex systems',
+      subtitle:
+        'One method shared by every timeline: verifiable facts, citable sources, explicit lenses and no invented causation. Here are the details and the limits.',
     },
     contact: {
       name: 'Name',

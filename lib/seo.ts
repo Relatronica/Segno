@@ -3,7 +3,7 @@ export const SITE_NAME = 'Segno';
 export const SITE_TAGLINE = 'Sistemi complessi, dati storici verificabili';
 export const SITE_TITLE = `${SITE_NAME} — ${SITE_TAGLINE}`;
 export const SITE_DESCRIPTION =
-  'Segno sta costruendo un’infrastruttura aperta per rappresentare e comprendere sistemi complessi nel tempo, attraverso timeline, lenti di lettura esplicite e dati storici verificabili.';
+  'Segno costruisce timeline aperte su sistemi complessi — intelligenza artificiale, cybersicurezza, data center, lavoro e automazione — con lenti di lettura esplicite, fonti verificabili e un asse temporale comune.';
 
 /** Public repository and license tags shown in the UI (AGPL section 13). */
 export const SOURCE_URL = 'https://github.com/Relatronica/Segno';
@@ -32,6 +32,7 @@ export const SITE_KEYWORDS = [
 /** Internal paths for the timeline hub and its permalinks. */
 export const paths = {
   chiSiamo: '/chi-siamo',
+  metodo: '/metodo',
   timeline: '/timeline',
   lab: '/lab',
   /** Any timeline in the registry, addressed by slug. */
@@ -47,6 +48,11 @@ export const pages = {
     description:
       'Segno è un progetto indipendente di Relatronica: perché lo facciamo, chi c’è dietro, come ci finanziamo e quali limiti ha il metodo.',
   },
+  metodo: {
+    title: 'Metodo',
+    description:
+      'Il metodo di Segno: fatti verificabili, fonti citabili, lenti esplicite e limiti dichiarati. Come leggiamo i sistemi complessi, e cosa non dimostriamo.',
+  },
   timeline: {
     title: 'Timeline',
     description:
@@ -60,6 +66,6 @@ export const pages = {
   lab: {
     title: 'Lab',
     description:
-      'Le timeline di Segno: quella dell’IA e le altre in lavorazione. Stesso motore, assi diversi.',
+      'Il registro delle timeline di Segno: ogni dominio con le sue lenti e le sue fonti. Stesso motore, assi diversi.',
   },
 } as const;

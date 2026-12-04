@@ -20,7 +20,7 @@ export function ThemeToggle({ className }: { className?: string }) {
       onClick={() => setTheme(resolvedTheme === 'dark' ? 'light' : 'dark')}
       aria-label={t.nav.themeToggle}
       title={t.nav.themeToggle}
-      className={`rounded-md p-2 text-muted-foreground transition-colors hover:text-foreground ${
+      className={`inline-flex items-center justify-center rounded-full p-2.5 text-muted-foreground transition-colors hover:bg-accent hover:text-foreground ${
         className ?? ''
       }`}
     >

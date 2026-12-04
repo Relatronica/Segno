@@ -793,7 +793,7 @@ export default function RedazioneContent() {
   if (!authed) {
     return (
       <section className="mx-auto max-w-md px-4 pb-20 pt-[calc(var(--nav-clearance)+3rem)] sm:px-6">
-        <h1 className="font-serif text-3xl font-bold tracking-tight">{t.redazione.title}</h1>
+        <h1 className="text-3xl font-medium tracking-tight">{t.redazione.title}</h1>
         <p className="mt-3 text-sm text-muted-foreground">{t.redazione.loginHint}</p>
         <form onSubmit={login} className="mt-8 space-y-4">
           <div className="space-y-2">
@@ -833,10 +833,10 @@ export default function RedazioneContent() {
     <div className={cn('min-h-[calc(100vh-var(--nav-clearance))] w-full pb-12 pt-[calc(var(--nav-clearance)+1.25rem)]', selected.length > 0 && 'pb-28')}>
       <div className="mx-4 flex flex-wrap items-start justify-between gap-4 border-b border-border/50 pb-5 sm:mx-6 lg:mx-8">
         <div>
-          <p className="font-mono text-xs uppercase tracking-[0.2em] text-mark/80">
+          <p className="font-mono text-xs uppercase tracking-[0.2em] text-mark">
             {t.redazione.eyebrow}
           </p>
-          <h1 className="mt-2 font-serif text-3xl font-bold tracking-tight">
+          <h1 className="mt-2 text-3xl font-medium tracking-tight">
             {t.redazione.title}
           </h1>
           <p className="mt-2 max-w-xl text-sm text-muted-foreground">

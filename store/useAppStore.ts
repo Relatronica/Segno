@@ -5,8 +5,9 @@ export type Locale = 'it' | 'en';
 type AppState = {
   locale: Locale;
   setLocale: (locale: Locale) => void;
-  mobileMenuOpen: boolean;
-  setMobileMenuOpen: (open: boolean) => void;
+  /** Below the docking breakpoint: the rail as an overlay drawer, closed until asked. */
+  drawerOpen: boolean;
+  setDrawerOpen: (open: boolean) => void;
 };
 
 export const useAppStore = create<AppState>((set) => ({
@@ -17,6 +18,6 @@ export const useAppStore = create<AppState>((set) => ({
     }
     set({ locale });
   },
-  mobileMenuOpen: false,
-  setMobileMenuOpen: (open) => set({ mobileMenuOpen: open }),
+  drawerOpen: false,
+  setDrawerOpen: (open) => set({ drawerOpen: open }),
 }));
